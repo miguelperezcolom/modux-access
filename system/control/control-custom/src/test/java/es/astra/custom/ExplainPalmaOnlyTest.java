@@ -3,7 +3,6 @@ package es.astra.custom;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.fail;
 
 /*
  * Scenario (from the model) of Explain:
@@ -18,9 +17,9 @@ class ExplainPalmaOnlyTest {
     @Test
     @DisplayName("PalmaOnly")
     void palmaOnly() {
-        var a=new DefaultExplainSteps.Path(1,"orders.cancel","Supervisor",null,"store:palma");
+        var a=new PermissionPreview.Path(1,"orders.cancel","Supervisor",null,"store:palma");
         org.junit.jupiter.api.Assertions.assertFalse(a.applies("store:ibiza"));
         org.junit.jupiter.api.Assertions.assertTrue(a.applies("store:palma"));
-        org.junit.jupiter.api.Assertions.assertTrue(new DefaultExplainSteps.Path(2,"orders.cancel","Supervisor",null,"*").applies("store:ibiza"));
+        org.junit.jupiter.api.Assertions.assertTrue(new PermissionPreview.Path(2,"orders.cancel","Supervisor",null,"*").applies("store:ibiza"));
     }
 }

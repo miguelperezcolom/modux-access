@@ -37,6 +37,12 @@ Mail goes to [local Mailpit](http://127.0.0.1:18545). Keycloak runs in developme
 4. In **Explain**, enter the email. Leave Scope blank for all paths. Copy an assignment number into Exclude assignment to preview removal. Delete the corresponding row in **Assignments**, then clear the exclusion and run Explain again. **History** searches the 25 most recent matching changes.
 5. The Accounts **Delete** action disables the user and preserves the row. Check **Identity status** for the authoritative state. Removing an account from a team or removing an assignment takes effect on the next local lookup.
 
+## Portable permission previews
+
+[PermissionPreview](system/control/control-custom/src/main/java/es/astra/custom/PermissionPreview.java) takes ordered grant paths for one account, an optional scope and an optional assignment to exclude. It returns a status and the remaining paths, preserving multiple ways to obtain the same permission. A blank scope shows an overview. Excluding an assignment outside the visible paths returns `NOT_APPLICABLE`. The Spring adapter still loads the paths and renders the existing English response.
+
+The [eight JSON examples](system/control/control-custom/src/test/resources/explain.json) are independent of Java. Each example references named fixtures in input order and expects a status and ordered fixture names. Use them to check a new implementation. The service test suite runs them on every build.
+
 ## Spring Cloud Gateway and downstream services
 
 Build the [Spring library](integrations/pom.xml) with the project. Its JAR is under integrations/target. See the [executable integration test](integrations/src/test/java/es/astra/permissions/PermissionFilterTest.java). The integration is a route filter and a method-security bean. Supply your gateway's verified principal, service-token provider and signing key. Keep the signer exclusively at the gateway.
@@ -61,6 +67,8 @@ The route filter replaces the outgoing bearer token. It includes subject, issuer
 @PreAuthorize("@permissions.has(authentication, 'sales', 'orders.cancel', #store)")
 public void cancel(String store) { /* enforce that the order belongs to this store */ }
 ```
+
+**Where lookups happen.** The gateway requests permissions for each routed request. After JWT authentication, `PermissionCheck.has` reads the token's `perm` claim and an in-memory catalog loaded from the packaged `permissions.json`. This check makes no HTTP or JDBC calls. A token already issued retains its permission snapshot until expiry. The preview has no role in this decision.
 
 Compile with `-parameters`. Derive the target store from trusted order data. The check unions the matching scope with global grants. Unknown names, retired positions and malformed bitsets grant nothing. Bit 0 is the least significant bit of the first byte. Bytes are base64url without padding. In sales v2, `BA` sets bit 2 and `BQ` sets bits 0 and 2. Bit 1 is retired forever.
 

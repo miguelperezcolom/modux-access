@@ -3,7 +3,6 @@ package es.astra.custom;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.fail;
 
 /*
  * Scenario (from the model) of Explain:
@@ -18,8 +17,8 @@ class ExplainTwoPathsTest {
     @Test
     @DisplayName("TwoPaths")
     void twoPaths() {
-        var a = new DefaultExplainSteps.Path(1,"orders.cancel","Supervisor",null,"store:palma");
-        var b = new DefaultExplainSteps.Path(2,"orders.cancel","Supervisor","Afternoon","store:palma");
+        var a = new PermissionPreview.Path(1,"orders.cancel","Supervisor",null,"store:palma");
+        var b = new PermissionPreview.Path(2,"orders.cancel","Supervisor","Afternoon","store:palma");
         var result=DefaultExplainSteps.describe(java.util.List.of(a,b),"store:palma","1");
         org.junit.jupiter.api.Assertions.assertTrue(result.contains("through Afternoon"));
         org.junit.jupiter.api.Assertions.assertFalse(result.contains("directly"));

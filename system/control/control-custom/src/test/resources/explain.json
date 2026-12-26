@@ -1,0 +1,19 @@
+{
+  "contract": "access.explain.preview.v1",
+  "fixtures": {
+    "direct": {"assignment": 1, "permission": "orders.cancel", "role": "Supervisor", "team": null, "scope": "store:palma"},
+    "team": {"assignment": 2, "permission": "orders.cancel", "role": "Supervisor", "team": "Afternoon", "scope": "store:palma"},
+    "global": {"assignment": 3, "permission": "orders.cancel", "role": "Supervisor", "team": null, "scope": "*"},
+    "second": {"assignment": 1, "permission": "orders.read", "role": "Supervisor", "team": null, "scope": "store:palma"}
+  },
+  "examples": [
+    {"id":"two-paths", "given":["direct","team"], "when":{"scope":"store:palma","exclude":1}, "expect":{"status":"ok","paths":["team"]}},
+    {"id":"palma-only", "given":["direct"], "when":{"scope":"store:ibiza"}, "expect":{"status":"ok","paths":[]}},
+    {"id":"global", "given":["direct","global"], "when":{"scope":"store:ibiza"}, "expect":{"status":"ok","paths":["global"]}},
+    {"id":"both-paths-count", "given":["direct","team"], "when":{"scope":"store:palma"}, "expect":{"status":"ok","paths":["direct","team"]}},
+    {"id":"all-grants-of-assignment", "given":["direct","second","team"], "when":{"scope":"store:palma","exclude":1}, "expect":{"status":"ok","paths":["team"]}},
+    {"id":"last-path", "given":["direct"], "when":{"scope":"store:palma","exclude":1}, "expect":{"status":"ok","paths":[]}},
+    {"id":"outside-preview", "given":["direct","global"], "when":{"scope":"store:ibiza","exclude":1}, "expect":{"status":"not-applicable","paths":[]}},
+    {"id":"overview", "given":["direct","global"], "when":{}, "expect":{"status":"ok","paths":["direct","global"]}}
+  ]
+}
