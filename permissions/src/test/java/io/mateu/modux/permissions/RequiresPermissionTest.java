@@ -96,7 +96,19 @@ class RequiresPermissionTest {
         var check = new PermissionCheck();
         for (int version : List.of(1, 2, 9)) {
             as(Map.of("sales", Map.of("v", version, "*", "DQ"))); // view, cancel and one this catalog does not know
-            assertEquals(List.of("sales:orders.view", "sales:orders.cancel"), check.anywhere(SecurityContextHolder.getContext().getAuthentication()));
+            assertEquals(List.of("sales:orders.view", "sales:orders.view@*", "sales:orders.cancel", "sales:orders.cancel@*"), check.keys(SecurityContextHolder.getContext().getAuthentication()));
         }
+    }
+
+    @Test void theApplicationsOwnWorkRunsButATokenNeverPassesForIt() {
+        app.run(spring -> {
+            var system = List.of(new org.springframework.security.core.authority.SimpleGrantedAuthority("ROLE_SYSTEM"));
+            SecurityContextHolder.getContext().setAuthentication(
+                org.springframework.security.authentication.UsernamePasswordAuthenticationToken.authenticated("system", null, system));
+            assertEquals("cancelled in store:ibiza", spring.getBean(CancelOrder.class).cancel("store:ibiza"));
+            SecurityContextHolder.getContext().setAuthentication(new JwtAuthenticationToken(
+                Jwt.withTokenValue("t").header("alg", "RS256").subject("system").claim("roles", List.of("SYSTEM")).build(), system));
+            assertThrows(AccessDeniedException.class, () -> spring.getBean(CancelOrder.class).cancel("store:ibiza"));
+        });
     }
 }

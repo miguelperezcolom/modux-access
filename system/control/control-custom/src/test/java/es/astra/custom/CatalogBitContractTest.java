@@ -18,17 +18,12 @@ class CatalogBitContractTest {
     @Test
     @DisplayName("BitContract")
     void bitContract() {
-        var entries=new java.util.ArrayList<Catalog.Entry>();
-        var permissions=new java.util.TreeSet<String>();
-        for(int i=0;i<65;i++) {
-            entries.add(new Catalog.Entry("sales",i,"p"+i,true));
-            permissions.add("p"+i);
-        }
-        var encoded=Bits.encode(entries,"sales",permissions);
-        org.junit.jupiter.api.Assertions.assertEquals(permissions,Bits.decode(entries,"sales",encoded));
-        org.junit.jupiter.api.Assertions.assertEquals(java.util.Set.of("orders.cancel","orders.view"),
-            Bits.decode(Catalog.data,"sales",encoded));
-        org.junit.jupiter.api.Assertions.assertEquals("BQ",Bits.encode(Catalog.data,"sales",
-            java.util.Set.of("orders.view","orders.cancel","orders.legacy","missing")));
+        var names = java.util.stream.IntStream.range(0, 65).mapToObj(i -> "p" + i).toList();
+        var all = new io.mateu.modux.permissions.PermissionCatalog.Context(1, names);
+        var encoded = io.mateu.modux.permissions.PermissionBits.encode(all, names);
+        org.junit.jupiter.api.Assertions.assertEquals(65, java.util.BitSet.valueOf(java.util.Base64.getUrlDecoder().decode(encoded)).cardinality());
+        var sales = new io.mateu.modux.permissions.PermissionCatalog.Context(2, java.util.Arrays.asList("orders.view", null, "orders.cancel"));
+        org.junit.jupiter.api.Assertions.assertEquals("BQ", io.mateu.modux.permissions.PermissionBits.encode(sales,
+            java.util.List.of("orders.view", "orders.cancel", "orders.legacy", "missing")));
     }
 }

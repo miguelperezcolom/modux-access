@@ -3,3 +3,8 @@ name: Team
 modelId: model-team
 uniqueKeys:
   - - name
+permissions:
+  viewPermissionId: perm-access-view
+  createPermissionId: perm-access-administer
+  updatePermissionId: perm-access-administer
+  deletePermissionId: perm-access-administer

@@ -29,14 +29,16 @@ button:first-child:hover{background:#075544}summary{cursor:pointer;font-weight:6
 <textarea id="token" autocomplete="off" spellcheck="false" rows="9" placeholder="Paste an internal token with a perm claim"></textarea>
 <div class="actions"><button id="decode">Inspect</button><button id="demo">Try example</button><button id="clear">Clear</button></div>
 <details><summary>Verify an RS256 signature</summary><small>Use a trusted RSA public JWK from the issuer. Never paste a private key.</small>
-<textarea id="key" autocomplete="off" spellcheck="false" aria-label="Public JWK" rows="4" placeholder='{"kty":"RSA","n":"…","e":"AQAB"}'></textarea></details></section>
+<textarea id="key" autocomplete="off" spellcheck="false" aria-label="Public JWK" rows="4" placeholder='{"kty":"RSA","n":"…","e":"AQAB"}'></textarea></details>
+<details><summary>Use another catalog</summary><small>The permissions.json of a release. The page reads it here and sends it nowhere. Without one it knows access and two example contexts.</small>
+<input id="catalog" type="file" accept="application/json,.json" aria-label="permissions.json"><small id="known"></small></details></section>
 <section aria-live="polite"><div class="bar"><h2>Token permissions</h2><span id="state" class="badge">Waiting for token</span></div>
 <div id="info"></div><div id="message"></div><div id="rows"></div></section></div>
 <footer>All scopes (*) apply alongside each matching scope. This view cannot confirm current access, revocation, issuer or audience.</footer>
 </main>
 <script>
-const catalog={
-  "access": {"v":1, "bits":["access.administer"]},
+let catalog={
+  "access": {"v":2, "bits":["access.administer","access.view"]},
   "sales": {"v":2, "bits":["orders.view",null,"orders.cancel"]},
   "warehouse": {"v":1, "bits":["stock.view"]}
 };
@@ -96,6 +98,14 @@ async function inspect(){
   }
  }catch(e){if(current!==run)return;reset();state('Cannot inspect','warn');$('info').textContent='Check the token and public key.';$('message').textContent=e instanceof SyntaxError?'Invalid JSON.':e.message}
 }
+const knows=()=>$('known').textContent='Knows '+Object.entries(catalog).map(([c,x])=>c+' v'+x.v).join(', ');
+$('catalog').onchange=async()=>{
+ try{
+  const read=JSON.parse(await $('catalog').files[0].text());
+  for(const [c,x] of Object.entries(read))if(!/^[a-z][a-z0-9_-]*$/.test(c)||!Number.isInteger(x?.v)||x.v<1||!Array.isArray(x.bits)||x.bits.some(b=>b!==null&&typeof b!=='string'))throw Error('Not a permissions.json: '+c);
+  catalog=read;knows();reset();
+ }catch(e){$('known').textContent=e instanceof SyntaxError?'Invalid JSON.':e.message}
+};knows();
 $('token').oninput=$('key').oninput=reset;$('decode').onclick=inspect;
 $('clear').onclick=()=>{$('token').value=$('key').value='';reset();$('token').focus()};
 $('demo').onclick=()=>{

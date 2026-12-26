@@ -1,18 +1,16 @@
 #!/bin/bash
-set -eu
+# source ./local.sh: the settings of the local stack. Secrets are made up once and stay out of git.
 umask 077
-mkdir -p .local
-if ! test -f .local/settings.env; then
-  for k in SPRING_DATASOURCE_PASSWORD PROVISION_PASSWORD GATEWAY_SECRET MODUX_AUTH_SECRET SYNC_SECRET TEST_PASSWORD; do
-    echo "$k=$(openssl rand -hex 32)"
-  done >.local/settings.env
-fi
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+mkdir -p "$root/.local"
+for k in SPRING_DATASOURCE_PASSWORD PROVISION_PASSWORD; do
+  grep -qs "^$k=" "$root/.local/settings.env" || echo "$k=$(openssl rand -hex 32)" >>"$root/.local/settings.env"
+done
 set -a
-source .local/settings.env
+source "$root/.local/settings.env"
+source "$root/system/.env" # written by modux:generate
+ACCESS_PROJECT=${ACCESS_PROJECT:-modux-access}
+ACCESS_PORT=${ACCESS_PORT:-18642} GATEWAY_PORT=${GATEWAY_PORT:-18688}
+KC_PORT=${KC_PORT:-18643} DB_PORT=${DB_PORT:-18644} MAIL_PORT=${MAIL_PORT:-18645}
+MODUX_IDP_ISSUER=http://localhost:$KC_PORT/realms/access
 set +a
-export SERVER_ADDRESS=127.0.0.1 SPRING_DATASOURCE_URL=jdbc:postgresql://127.0.0.1:18544/${DATABASE:-access}
-docker compose up -d
-export MODUX_PUBLIC_URL=http://127.0.0.1:18542
-python3 realm.py >.local/initial.sub
-export GATEWAY_SUBJECT=$(cat .local/gateway.sub)
-export SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_AUDIENCES=control

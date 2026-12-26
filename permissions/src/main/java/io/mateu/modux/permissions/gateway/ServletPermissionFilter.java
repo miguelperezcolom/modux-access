@@ -52,7 +52,7 @@ public final class ServletPermissionFilter extends OncePerRequestFilter {
                     response.sendError(401);
                     return;
                 }
-                token = tokens.issue(caller.subject(), route.audience(), route.contexts(), lookup.of(caller.subject()), caller.notAfter());
+                token = tokens.issue(caller.subject(), caller.name(), route.audience(), route.contexts(), lookup.of(caller.subject()), caller.notAfter());
             } catch (InternalTokens.TooLarge e) {
                 LoggerFactory.getLogger(getClass()).error("{}: {}. Assign in * or to fewer scopes.", route.audience(), e.getMessage());
                 response.sendError(403, "Too many scoped permissions for one request");

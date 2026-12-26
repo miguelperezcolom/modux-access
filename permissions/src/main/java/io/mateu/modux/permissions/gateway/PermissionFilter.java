@@ -48,7 +48,7 @@ public final class PermissionFilter implements GatewayFilter {
             .timeout(Duration.ofSeconds(4))
             .filter(g -> caller.subject().equals(g.sub()) && g.perm() != null)
             .switchIfEmpty(Mono.error(new IllegalStateException("Missing grants")))
-            .map(g -> tokens.issue(caller.subject(), audience, contexts, g.perm(), caller.notAfter()))
+            .map(g -> tokens.issue(caller.subject(), caller.name(), audience, contexts, g.perm(), caller.notAfter()))
             .onErrorMap(e -> e instanceof InternalTokens.TooLarge
                 ? new ResponseStatusException(HttpStatus.FORBIDDEN, "Too many scoped permissions for one request")
                 : new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Cannot resolve permissions"));

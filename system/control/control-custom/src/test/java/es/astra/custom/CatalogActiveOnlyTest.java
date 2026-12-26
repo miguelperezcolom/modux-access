@@ -17,8 +17,9 @@ class CatalogActiveOnlyTest {
 
     @Test
     @DisplayName("ActiveOnly")
-    void soloAvailable() {
-        org.junit.jupiter.api.Assertions.assertFalse(Catalog.available().contains("orders.legacy"));
-        org.junit.jupiter.api.Assertions.assertTrue(Catalog.available().contains("orders.cancel"));
+    void onlyActive() {
+        var sales = new io.mateu.modux.permissions.PermissionCatalog.Context(2, java.util.Arrays.asList("orders.view", null, "orders.cancel"));
+        org.junit.jupiter.api.Assertions.assertEquals("sales:orders.view · sales:orders.cancel",
+            DefaultCatalogSteps.available(java.util.Map.of("sales", sales)));
     }
 }

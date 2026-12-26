@@ -1,4 +1,4 @@
-name: astra-access
+name: ${ACCESS_PROJECT:-modux-access}
 services:
   db:
     image: postgres:17-alpine
@@ -6,19 +6,26 @@ services:
       POSTGRES_DB: access
       POSTGRES_USER: user_app
       POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?}
-    ports: ["127.0.0.1:18544:5432"]
+    ports: ["127.0.0.1:${DB_PORT:-18644}:5432"]
     volumes: ["data:/var/lib/postgresql/data"]
   mail:
     image: axllent/mailpit:v1.27.8
-    ports: ["127.0.0.1:18545:8025"]
+    ports: ["127.0.0.1:${MAIL_PORT:-18645}:8025"]
   kc:
     image: quay.io/keycloak/keycloak:26.3.5
-    command: start-dev
+    # the realm modux generates: the gateway's client and one service identity for each job
+    command: start-dev --import-realm
     environment:
-      KC_BOOTSTRAP_ADMIN_USERNAME: provision
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${PROVISION_PASSWORD:?}
-    ports: ["127.0.0.1:18543:8080"]
-    volumes: ["identity:/opt/keycloak/data"]
+      MODUX_USER_ADMIN_PASSWORD: ${MODUX_USER_ADMIN_PASSWORD:?}
+      MODUX_PERMISSION_READER_SECRET: ${MODUX_PERMISSION_READER_SECRET:?}
+      MODUX_CATALOG_PUBLISHER_SECRET: ${MODUX_CATALOG_PUBLISHER_SECRET:?}
+      MODUX_PROVISIONER_SECRET: ${MODUX_PROVISIONER_SECRET:?}
+      MODUX_PUBLIC_URL: http://localhost:${GATEWAY_PORT:-18688}
+      MODUX_SMTP_HOST: mail
+    ports: ["127.0.0.1:${KC_PORT:-18643}:8080"]
+    volumes: ["identity:/opt/keycloak/data", "./system/keycloak:/opt/keycloak/data/import:ro"]
 volumes:
   data:
   identity:

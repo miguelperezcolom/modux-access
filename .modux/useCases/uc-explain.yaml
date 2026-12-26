@@ -2,6 +2,7 @@ id: uc-explain
 name: Explain
 inputModelId: uc-explain-in
 outputModelId: uc-explain-out
+permissionId: perm-access-view
 exposedAsRest: true
 exposedAsUi: true
 steps:

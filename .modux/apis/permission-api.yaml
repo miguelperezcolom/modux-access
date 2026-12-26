@@ -6,3 +6,8 @@ operations:
     httpMethod: GET
     path: /v1/permissions/{subject}
     targetBoundedContextId: bc-access
+  - id: publish-catalog
+    name: PublishCatalog
+    httpMethod: PUT
+    path: /v1/catalogs/{context}
+    targetBoundedContextId: bc-access

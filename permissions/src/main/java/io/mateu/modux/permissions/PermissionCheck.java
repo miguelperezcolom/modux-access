@@ -13,6 +13,7 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
  */
 public final class PermissionCheck {
     public static final String EVERYWHERE = "*";
+    private static final String EVERYWHERE_SUFFIX = "@*";
     private static final Pattern SCOPE = Pattern.compile("[*]|[a-z][a-z0-9_-]*:[a-z0-9_-]+");
 
     private final PermissionCatalog catalog;
@@ -31,6 +32,15 @@ public final class PermissionCheck {
             ? Optional.of((Map<String, Object>) perm) : Optional.empty();
     }
 
+    /**
+     * Work of the application itself (a schedule, a reaction to an event), which its own code starts as
+     * {@code ROLE_SYSTEM}. No request gets here: a token is another kind of authentication, whatever it says.
+     */
+    static boolean isSystem(Authentication who) {
+        return who != null && who.getClass() == org.springframework.security.authentication.UsernamePasswordAuthenticationToken.class
+            && who.isAuthenticated() && who.getAuthorities().stream().anyMatch(a -> "ROLE_SYSTEM".equals(a.getAuthority()));
+    }
+
     /** Whether the permission is granted in this scope, by itself or because it is granted everywhere. */
     public boolean has(Authentication who, String context, String permission, String scope) {
         if (scope == null || !SCOPE.matcher(scope).matches()) return false;
@@ -42,6 +52,7 @@ public final class PermissionCheck {
     public Set<String> scopes(Authentication who, String context, String permission) {
         if (who == null || !who.isAuthenticated()) return Set.of();
         int bit = catalog.context(context).map(c -> c.bitOf(permission)).orElse(-1);
+        if (bit >= 0 && isSystem(who)) return Set.of(EVERYWHERE);
         if (bit < 0 || !(source.of(who).orElse(Map.of()).get(context) instanceof Map<?, ?> grants)
             || !(grants.get("v") instanceof Number version) || version.intValue() < 1) return Set.of();
         var found = new TreeSet<String>();
@@ -51,17 +62,37 @@ public final class PermissionCheck {
         return found;
     }
 
+    /**
+     * Whether a key is granted: {@code context:permission} in some scope, {@code context:permission@*}
+     * everywhere. In some scope is enough to offer a screen; the rows decide the rest ({@link PermissionScope}).
+     */
+    public boolean grants(Authentication who, String key) {
+        return key.endsWith(EVERYWHERE_SUFFIX)
+            ? scopes(who, key.substring(0, key.length() - EVERYWHERE_SUFFIX.length())).contains(EVERYWHERE)
+            : !scopes(who, key).isEmpty();
+    }
+
     /** The scopes of {@code context:permission}. */
     public Set<String> scopes(Authentication who, String key) {
         int colon = key.indexOf(':');
         return colon < 1 ? Set.of() : scopes(who, key.substring(0, colon), key.substring(colon + 1));
     }
 
-    /** Every {@code context:permission} granted somewhere: what a screen may offer, never what an operation may do. */
-    public List<String> anywhere(Authentication who) {
+    /** Every key granted, in both forms: what a screen may offer, never what an operation may do. */
+    public List<String> keys(Authentication who) {
         var all = new ArrayList<String>();
-        catalog.contexts().forEach((context, c) -> c.bits().stream().filter(Objects::nonNull)
-            .filter(p -> !scopes(who, context, p).isEmpty()).forEach(p -> all.add(context + ":" + p)));
+        catalog.contexts().forEach((context, c) -> c.bits().stream().filter(Objects::nonNull).forEach(p -> {
+            var scopes = scopes(who, context, p);
+            if (!scopes.isEmpty()) all.add(context + ":" + p);
+            if (scopes.contains(EVERYWHERE)) all.add(context + ":" + p + EVERYWHERE_SUFFIX);
+        }));
+        return all;
+    }
+
+    /** Every scope something is granted in: what a selector may offer. */
+    public Set<String> scopes(Authentication who) {
+        var all = new TreeSet<String>();
+        catalog.contexts().forEach((context, c) -> c.bits().stream().filter(Objects::nonNull).forEach(p -> all.addAll(scopes(who, context, p))));
         return all;
     }
 }

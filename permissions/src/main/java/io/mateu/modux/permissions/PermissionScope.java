@@ -22,9 +22,20 @@ public final class PermissionScope {
         if (stack.isEmpty()) RUNNING.remove();
     }
 
+    /** Whether an operation with a policy of its own is running. */
+    public boolean running() {
+        var running = RUNNING.get().peek();
+        if (running == null) RUNNING.remove();
+        return running != null;
+    }
+
+    /** The scopes something is granted in: what a selector may offer. */
+    public Set<String> any() { return permissions.scopes(SecurityContextHolder.getContext().getAuthentication()); }
+
     /** The scopes in reach, {@code *} for all of them. */
     public Set<String> reach(String... toRead) {
         var who = SecurityContextHolder.getContext().getAuthentication();
+        if (PermissionCheck.isSystem(who)) return Set.of(PermissionCheck.EVERYWHERE);
         var running = RUNNING.get().peek();
         if (running == null) RUNNING.remove();
         var scopes = new TreeSet<String>();

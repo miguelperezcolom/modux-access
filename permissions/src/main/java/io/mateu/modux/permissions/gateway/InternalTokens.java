@@ -31,18 +31,21 @@ public final class InternalTokens {
     }
 
     /**
+     * @param name how the screens call the person, or null: nothing is decided by it
      * @param contexts the contexts this service answers for: the others stay out of its token; empty for all
      * @param notAfter when the caller's own token expires, or null for a browser session
      */
-    public String issue(String subject, String audience, Collection<String> contexts, Map<String, Object> perm, Instant notAfter) {
+    public String issue(String subject, String name, String audience, Collection<String> contexts, Map<String, Object> perm, Instant notAfter) {
         var now = Instant.now();
         var expires = now.plus(lifetime);
         if (notAfter != null && notAfter.isBefore(expires)) expires = notAfter;
         if (!expires.isAfter(now)) throw new IllegalArgumentException("The caller's token has expired");
         var mine = new TreeMap<>(perm);
         if (!contexts.isEmpty()) mine.keySet().retainAll(contexts);
-        var claims = JwtClaimsSet.builder().issuer(issuer).subject(subject).audience(List.of(audience))
-            .issuedAt(now).expiresAt(expires).id(UUID.randomUUID().toString()).claim("perm", mine).build();
+        var builder = JwtClaimsSet.builder().issuer(issuer).subject(subject).audience(List.of(audience))
+            .issuedAt(now).expiresAt(expires).id(UUID.randomUUID().toString()).claim("perm", mine);
+        if (name != null) builder.claim("name", name);
+        var claims = builder.build();
         var token = encoder.encode(JwtEncoderParameters.from(JwsHeader.with(SignatureAlgorithm.RS256).type("JWT").build(), claims)).getTokenValue();
         if (token.length() > maxLength) throw new TooLarge(token.length(), maxLength);
         return token;

@@ -150,13 +150,13 @@ class GatewayTest {
     }
 
     @Test void keysRotateWithoutRefusingTheTokensInFlight() throws Exception {
-        var before = tokens(6144).issue("ana", "orders", List.of(), Map.of(), null);
+        var before = tokens(6144).issue("ana", null, "orders", List.of(), Map.of(), null);
         var old = com.nimbusds.jose.jwk.JWKSet.parse(keys.jwks()).getKeys().getFirst().toRSAKey();
         keys = new SigningKeys(new com.nimbusds.jose.jwk.gen.RSAKeyGenerator(2048).generate(), List.of(old));
         assertFalse(keys.jwks().toString().contains("\"d\""));
         var decoder = InternalTokenDecoder.of(url + "/jwks", ISSUER, "orders");
         assertEquals("ana", decoder.decode(before).getSubject());
-        assertEquals("ana", decoder.decode(tokens(6144).issue("ana", "orders", List.of(), Map.of(), null)).getSubject());
+        assertEquals("ana", decoder.decode(tokens(6144).issue("ana", null, "orders", List.of(), Map.of(), null)).getSubject());
     }
 
     @Test void theReactiveGatewayExchangesTheSameToken() {
@@ -174,5 +174,22 @@ class GatewayTest {
             var error = assertThrows(ResponseStatusException.class, () -> filter.filter(request.build(), e -> { throw new AssertionError(); }).block());
             assertEquals(signedIn ? 503 : 401, error.getStatusCode().value());
         }
+    }
+
+    @Test void aServiceTrustsTheGatewaysItNamesAndNoOther() {
+        var token = tokens(6144).issue("ana", "Ana", "orders", List.of(), Map.of(), null);
+        var trusting = InternalTokenDecoder.of(Map.of(ISSUER, url + "/jwks", "https://other.test", url + "/none"), "orders");
+        assertEquals("Ana", trusting.decode(token).getClaimAsString("name"));
+        assertThrows(JwtException.class, () -> InternalTokenDecoder.of(Map.of("https://other.test", url + "/jwks"), "orders").decode(token));
+        assertThrows(JwtException.class, () -> trusting.decode("nonsense"));
+    }
+
+    @Test void onlyTheServicesOwnIdentityLooksPermissionsUp() {
+        var validator = ServiceTokenDecoder.validator("https://idp.test", "access", java.util.Set.of("reader"));
+        var token = org.springframework.security.oauth2.jwt.Jwt.withTokenValue("t").header("alg", "RS256").issuer("https://idp.test")
+            .subject("s").audience(List.of("access")).expiresAt(Instant.now().plusSeconds(60)).claim("azp", "reader");
+        assertTrue(validator.validate(token.build()).hasErrors()); // a person who signed in through that client
+        assertFalse(validator.validate(token.claim("client_id", "reader").build()).hasErrors());
+        assertTrue(validator.validate(token.claim("client_id", "app").claim("azp", "app").build()).hasErrors());
     }
 }

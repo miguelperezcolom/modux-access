@@ -18,6 +18,28 @@ public final class InternalTokenDecoder {
         return decoder;
     }
 
+    /**
+     * For a service several gateways enter, each signing with its own key: the Access service, mounted in
+     * more than one application. A token is checked with the keys of the gateway that says it issued it.
+     *
+     * @param jwkSetUriByIssuer who is trusted, and where its public keys are
+     */
+    public static JwtDecoder of(java.util.Map<String, String> jwkSetUriByIssuer, String audience) {
+        var byIssuer = new java.util.HashMap<String, JwtDecoder>();
+        jwkSetUriByIssuer.forEach((issuer, uri) -> byIssuer.put(issuer, of(uri, issuer, audience)));
+        return token -> {
+            String issuer;
+            try {
+                issuer = com.nimbusds.jwt.SignedJWT.parse(token).getJWTClaimsSet().getIssuer();
+            } catch (java.text.ParseException e) {
+                throw new BadJwtException("Not a signed token");
+            }
+            var decoder = byIssuer.get(issuer);
+            if (decoder == null) throw new BadJwtException("Unknown issuer");
+            return decoder.decode(token);
+        };
+    }
+
     public static OAuth2TokenValidator<Jwt> validator(String issuer, String audience) {
         if (issuer == null || issuer.isBlank() || audience == null || audience.isBlank())
             throw new IllegalArgumentException("Internal tokens need a trusted issuer and an audience");

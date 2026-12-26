@@ -33,4 +33,6 @@ menuItems:
   - id: mi-uc-identitystatus
     label: Identity status
     useCaseId: uc-identitystatus
-identityProviderId: oidc
+serviceId: svc
+projectId: access
+path: /access

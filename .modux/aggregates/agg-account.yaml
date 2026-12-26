@@ -3,3 +3,8 @@ name: Account
 modelId: model-account
 uniqueKeys:
   - - email
+permissions:
+  viewPermissionId: perm-access-view
+  createPermissionId: perm-access-administer
+  updatePermissionId: perm-access-administer
+  deletePermissionId: perm-access-administer

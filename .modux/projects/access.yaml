@@ -3,5 +3,12 @@ name: Access
 packageName: es.astra
 outputPath: system
 objective: Manage scoped permissions for people and teams with an external identity provider.
+defaultLocale: en
 serviceIds:
   - svc
+authorization:
+  mode: LOCAL_PERMISSIONS
+  identityProviderId: oidc
+  externalAudience: access
+  accessServiceId: svc
+  tokenIssuer: https://access.example/gateway

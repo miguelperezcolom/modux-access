@@ -5,7 +5,6 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.*;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -16,10 +15,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.core.env.Environment;
 import org.springframework.core.env.Profiles;
 import org.springframework.core.io.Resource;
-import org.springframework.http.CacheControl;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
 
 /** A servlet gateway with {@code modux.permissions.gateway.access-url} exchanges tokens on its routes. */
 @AutoConfiguration
@@ -74,18 +69,25 @@ public class ServletGatewayAutoConfiguration {
         return filter;
     }
 
-    @Bean PublicKeys permissionPublicKeys(SigningKeys keys) { return new PublicKeys(keys); }
+    /** The public keys, for the services' {@code jwk-set-uri}: before the routes, which may take every path. */
+    @Bean
+    FilterRegistrationBean<PublicKeys> permissionPublicKeys(SigningKeys keys) {
+        var filter = new FilterRegistrationBean<>(new PublicKeys(keys));
+        filter.addUrlPatterns("/.well-known/permissions/jwks.json");
+        filter.setOrder(-51);
+        return filter;
+    }
 
-    /** The public keys, for the services' {@code jwk-set-uri}. */
-    @RestController
-    static class PublicKeys {
-        private final SigningKeys keys;
+    static final class PublicKeys extends org.springframework.web.filter.OncePerRequestFilter {
+        private final byte[] jwks;
 
-        PublicKeys(SigningKeys keys) { this.keys = keys; }
+        PublicKeys(SigningKeys keys) { this.jwks = tools.jackson.databind.json.JsonMapper.builder().build().writeValueAsBytes(keys.jwks()); }
 
-        @GetMapping("/.well-known/permissions/jwks.json")
-        ResponseEntity<Map<String, Object>> jwks() {
-            return ResponseEntity.ok().cacheControl(CacheControl.maxAge(Duration.ofMinutes(5))).body(keys.jwks());
+        @Override protected void doFilterInternal(jakarta.servlet.http.HttpServletRequest request,
+                jakarta.servlet.http.HttpServletResponse response, jakarta.servlet.FilterChain chain) throws IOException {
+            response.setContentType("application/json");
+            response.setHeader("Cache-Control", "max-age=300");
+            response.getOutputStream().write(jwks);
         }
     }
 }
