@@ -2,7 +2,7 @@
 
 A local reference application for managing permissions independently of Keycloak. The **Control** service hosts the **Access** bounded context and a generated Mateu administration UI. PostgreSQL stores direct and team assignments, provisioning work and change history.
 
-[Read the field report](REPORT.md) · [Browse the model](.modux) · [Spring integration](integrations) · [Offline inspector](decoder.html)
+[Read the field report](REPORT.md) · [Browse the model](.modux) · [Spring integration](integrations) · [Open the permission inspector](https://modux-permission-decoder.netlify.app/) · [Offline version](decoder.html)
 
 ![Explain the permission retained through a team](screenshots/new-retained.png)
 
@@ -84,6 +84,8 @@ LIVE_SUBJECT=$(cat .local/initial.sub) mvn -Dmaven.repo.local="$PWD/.local/maven
 
 ## Inspect a token
 
-Open [decoder.html](decoder.html) from disk in a modern browser. Try the unsigned example or paste a test JWT. Supply a trusted RSA public JWK to verify RS256 locally. The inspector compares catalog versions, flags expiry, and identifies retired and unknown bits. It has no network access or persistent storage. A signature check alone cannot establish that a token is entitled to call a given service.
+[Open the permission inspector](https://modux-permission-decoder.netlify.app/) and select **Try example** to explore the sample permissions. Use only a test JWT on the hosted page. For offline use, download [decoder.html](decoder.html) and open it from disk.
+
+The inspector processes tokens in the browser. Supply a trusted RSA public JWK to verify RS256 locally. The inspector compares catalog versions, flags expiry, and identifies retired and unknown bits. The page does not send the token to a server or save it in persistent storage. A signature check alone cannot establish that a token is entitled to call a given service.
 
 ![Offline permission inspector](screenshots/decoder.png)

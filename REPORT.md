@@ -2,7 +2,7 @@
 
 **Yes for a pilot. I would keep the generated domain and Mateu screens. I would defer production use.** Modux 3591e223 produced six working CRUDs, lookup labels, a recipient invariant, OIDC wiring, query screens and test scaffolds. The custom code still owns authorization, referential integrity, attribution, provisioning and permission resolution. The generated screens alone cannot enforce this design.
 
-[Run locally](README.md) · [Context](screenshots/01-context.png) · [Containers](screenshots/02-containers.png) · [Components](screenshots/03-components.png) · [Permission API](screenshots/04-permissions.png)
+[Run locally](README.md) · [Open the permission inspector](https://modux-permission-decoder.netlify.app/) · [Context](screenshots/01-context.png) · [Containers](screenshots/02-containers.png) · [Components](screenshots/03-components.png) · [Permission API](screenshots/04-permissions.png)
 
 ## Evidence
 
