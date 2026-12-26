@@ -1,0 +1,12 @@
+{
+  "orders": {"p1":"store:palma","m1":"store:madrid","b1":"store:barcelona"},
+  "cases":[
+    {"order":"p1","grants":{"v":2,"store:palma":"BA"},"status":200},
+    {"order":"m1","grants":{"v":2,"store:palma":"BA"},"status":403},
+    {"order":"m1","grants":{"v":2,"store:madrid":"BA"},"status":200},
+    {"order":"b1","grants":{"v":2,"*":"BA"},"status":200},
+    {"order":"p1","grants":{"v":2,"*":"AQ","store:palma":"Ag"},"status":403},
+    {"order":"p1","grants":{"v":2},"status":403},
+    {"order":"p1","grants":{"v":2,"*":"!"},"status":403}
+  ]
+}

@@ -2,7 +2,7 @@
 
 **Yes for a pilot. I would keep the generated domain and Mateu screens. I would defer production use.** Modux 3591e223 produced six working CRUDs, lookup labels, a recipient invariant, OIDC wiring, query screens and test scaffolds. The custom code still owns authorization, referential integrity, attribution, provisioning and permission resolution. The generated screens alone cannot enforce this design.
 
-[Run locally](README.md) · [Context](screenshots/01-context.png) · [Containers](screenshots/02-containers.png) · [Components](screenshots/03-components.png) · [Permission API](screenshots/04-permissions.png)
+[Run locally](README.md) · [Open the permission inspector](https://modux-permission-decoder.netlify.app/) · [Context](screenshots/01-context.png) · [Containers](screenshots/02-containers.png) · [Components](screenshots/03-components.png) · [Permission API](screenshots/04-permissions.png)
 
 ## Evidence
 
@@ -16,7 +16,7 @@ A clean checkout passed validation, two generations, 32 generated tests and 8 cu
 | 2. Deactivation | Pass | Alice had no grants while Keycloak was down and could not log in after recovery. With Keycloak running, Bob went from one session to zero and remained disabled. [Login](screenshots/disabled.png) · [Sessions](evidence/sessions.txt) |
 | 3. Outage | Pass | Stopped only this stack's Keycloak. Bob's registration and Alice's deactivation persisted. Both completed without resubmission. [Pending](screenshots/pending.png) · [Confirmed](screenshots/confirmed.png) · [Worker](evidence/provisioning.txt) |
 | 4. Two paths | Pass | Removed Casey's direct assignment #2. The remaining grant came through Afternoon #3. [Before](screenshots/new-assignments.png) · [Preview](screenshots/new-preview.png) · [After](screenshots/new-retained.png) |
-| 5. Scope | Pass | Palma retained orders.cancel. Ibiza returned none. The method proxy allowed Palma and denied Ibiza. [Lookup](evidence/scope.txt) · [Test](integrations/src/test/java/es/astra/permissions/PermissionFilterTest.java) |
+| 5. Scope | Pass | Palma retained orders.cancel. Ibiza returned none. The method proxy allowed Palma and denied Ibiza. [Lookup](evidence/scope.txt) · [Test](permissions/src/test/java/io/mateu/modux/permissions/gateway/GatewayTest.java) |
 | 6. Administration | Pass | An authenticated user with no administration grant received 403 on the UI and POST /v1/catalog. [HTTP results](evidence/denied.txt) |
 | 7. Bits | Pass | 65 permissions round-tripped. A shorter catalog ignored unknown positions and the retired bit. [Test](system/control/control-custom/src/test/java/es/astra/custom/CatalogBitContractTest.java) · [API](evidence/permissions.txt) |
 | 8. Attribution | Pass | Subject, UTC time, action and row values recorded for mutations. Bootstrap and workers use distinct actors. [History](screenshots/new-history.png) · [Changes](evidence/administration.txt) · [Retries](evidence/provisioning.txt) |

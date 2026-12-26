@@ -54,12 +54,17 @@ public final class PermissionCheck {
         int bit = catalog.context(context).map(c -> c.bitOf(permission)).orElse(-1);
         if (bit >= 0 && isSystem(who)) return Set.of(EVERYWHERE);
         if (bit < 0 || !(source.of(who).orElse(Map.of()).get(context) instanceof Map<?, ?> grants)
-            || !(grants.get("v") instanceof Number version) || version.intValue() < 1) return Set.of();
+            || !version(grants.get("v"))) return Set.of();
         var found = new TreeSet<String>();
         grants.forEach((scope, value) -> {
             if (scope instanceof String name && SCOPE.matcher(name).matches() && PermissionBits.bits(value).get(bit)) found.add(name);
         });
         return found;
+    }
+
+    /** A positive 32-bit integer; a fraction, a text or a larger number is not a catalog version. */
+    private static boolean version(Object value) {
+        return value instanceof Integer i && i > 0 || value instanceof Long l && l > 0 && l <= Integer.MAX_VALUE;
     }
 
     /**
