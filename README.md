@@ -11,7 +11,7 @@ A local reference application for managing permissions independently of Keycloak
 Use Java 21, Maven 3.9, Docker Compose v2, Bash, Python 3 and OpenSSL. Run commands from this repository. The example uses only loopback addresses. Keep ports 18642–18645 and 18688 free.
 
 ```bash
-MODUX_SOURCE=/path/to/modux ./build.sh   # a checkout of Modux with `authorization: LOCAL`
+MODUX_SOURCE=/path/to/modux ./build.sh   # a checkout of Modux with `authorization.mode: LOCAL_PERMISSIONS`
 ./run.sh
 ./bootstrap.sh admin@example.com         # once: the first administrator
 ```
@@ -40,7 +40,7 @@ The [eight JSON examples](system/control/control-custom/src/test/resources/expla
 
 The [permissions library](permissions) (`io.mateu.modux:modux-permissions`) is what both sides share: the catalog, the wire format, the gateway filter and the checks. It is not published yet; `./build.sh` installs it locally.
 
-**An application generated with Modux** declares `authorization: LOCAL` in its project and its permissions in each bounded context. Modux generates the gateway, the checks of every use case, query and screen, `permissions.json`, and `publish-permissions.sh`, which registers the catalog here. Nothing has to be written by hand.
+**An application generated with Modux** declares `authorization.mode: LOCAL_PERMISSIONS` in its project and its permissions in each bounded context. Modux generates the gateway, the checks of every use case, query and screen, `permissions.json`, and `publish-permissions.sh`, which registers the catalog here. Nothing has to be written by hand.
 
 **Any other Spring service** adds the library, packages its `permissions.json`, and validates the token of its gateway with `InternalTokenDecoder` (signature, issuer, audience and expiry). Method security then reads
 

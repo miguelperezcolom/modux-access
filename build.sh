@@ -7,7 +7,7 @@ for part in api code file main parser tree util; do
 done
 if [[ -n "${MODUX_SOURCE:-}" ]]; then
   grep -rqs "enum AuthorizationMode" "$MODUX_SOURCE/model-driven-generator/src/main/java" \
-    || { echo "$MODUX_SOURCE has no permissions of its own (authorization: LOCAL)"; exit 1; }
+    || { echo "$MODUX_SOURCE has no permissions of its own (authorization.mode: LOCAL_PERMISSIONS)"; exit 1; }
   mvn -B -f "$MODUX_SOURCE/model-driven-generator" install -DskipTests
   mvn -B -f "$MODUX_SOURCE/plugin" install -DskipTests
 fi
