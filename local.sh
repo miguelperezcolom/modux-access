@@ -9,7 +9,7 @@ fi
 set -a
 source ../local.env
 set +a
-export SERVER_ADDRESS=127.0.0.1 SPRING_DATASOURCE_URL=jdbc:postgresql://127.0.0.1:18544/access
+export SERVER_ADDRESS=127.0.0.1 SPRING_DATASOURCE_URL=jdbc:postgresql://127.0.0.1:18544/${DATABASE:-access}
 docker compose up -d
 export MODUX_PUBLIC_URL=http://127.0.0.1:18542
 python3 realm.py >../initial.sub

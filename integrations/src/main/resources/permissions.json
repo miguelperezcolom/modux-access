@@ -1,0 +1,5 @@
+{
+  "access": {"v":1, "bits":["access.administer"]},
+  "sales": {"v":2, "bits":["orders.view",null,"orders.cancel"]},
+  "warehouse": {"v":1, "bits":["stock.view"]}
+}
