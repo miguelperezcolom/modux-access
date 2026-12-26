@@ -43,3 +43,11 @@ if __name__=='__main__':
     account=admin('/clients/'+client('synchronizer')+'/service-account-user')['id']
     admin('/users/'+account+'/role-mappings'+management,[admin(management+'/roles/manage-users')])
     print(admin('/users?username=admin@example.test&exact=true')[0]['id'])
+    gateway='permission-reader'
+    if not admin('/clients?clientId='+gateway):
+        admin('/clients',dict(clientId=gateway,serviceAccountsEnabled=True,standardFlowEnabled=False,
+            secret=os.environ['GATEWAY_SECRET'],protocolMappers=[dict(name='control audience',
+            protocol='openid-connect',protocolMapper='oidc-audience-mapper',
+            config={'included.client.audience':'control','access.token.claim':'true'})]))
+    with open('../gateway.sub','w') as f:
+        print(admin('/clients/'+client(gateway)+'/service-account-user')['id'],file=f)

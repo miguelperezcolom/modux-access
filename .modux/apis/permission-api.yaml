@@ -1,0 +1,8 @@
+id: permission-api
+name: Permissions
+operations:
+  - id: get-permissions
+    name: EffectivePermissions
+    httpMethod: GET
+    path: /v1/permissions/{subject}
+    targetBoundedContextId: bc-access

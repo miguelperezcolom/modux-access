@@ -3,6 +3,7 @@ package es.astra.custom;
 import java.util.List;
 
 final class Catalog {
+    static final java.util.Map<String,Integer> versions=java.util.Map.of("access",1,"sales",2,"warehouse",1);
     record Entry(String context, int bit, String permission, boolean active) {}
     static final List<Entry> data = List.of(
         new Entry("access", 0, "access.administer", true),

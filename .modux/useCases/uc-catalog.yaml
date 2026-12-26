@@ -15,3 +15,6 @@ scenarios:
   - id: sc-SingleRecipient
     name: SingleRecipient
     text: An assignment requires exactly one recipient
+  - id: sc-bits
+    name: BitContract
+    text: Round trip 65 permissions without granting retired or unknown bits

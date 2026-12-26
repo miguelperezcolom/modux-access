@@ -1,0 +1,5 @@
+id: rel-gateway-permission-api
+sourceId: gateway
+targetId: permission-api
+type: association
+label: reads

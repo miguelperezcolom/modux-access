@@ -17,6 +17,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Component @Order(-50)
 class Access extends OncePerRequestFilter {
     private final JdbcTemplate db;
+    @org.springframework.beans.factory.annotation.Value("${GATEWAY_SUBJECT:}") private String gateway;
     Access(JdbcTemplate db) { this.db=db; }
 
     static String subject() {
@@ -33,6 +34,11 @@ class Access extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
         String sub=subject();
+        if (sub!=null && !gateway.isBlank() && gateway.equals(sub) && "GET".equals(request.getMethod())
+                && request.getRequestURI().matches("/v1/permissions/[a-zA-Z0-9._-]+")) {
+            chain.doFilter(request,response);
+            return;
+        }
         if (sub==null || !Boolean.TRUE.equals(db.queryForObject(
                 "select exists(select from grants where subject=? and permission='access.administer' and scope='*')",
                 Boolean.class,sub))) {

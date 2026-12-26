@@ -1,0 +1,42 @@
+viewId: 04-permissions
+name: permissions
+memberIds:
+  - gateway
+  - permission-api
+  - uc-explain
+  - uc-history
+  - uc-identitystatus
+geometry:
+  nodes:
+    gateway:
+      x: 50
+      y: 160
+    permission-api:
+      x: 410
+      y: 160
+    uc-explain:
+      x: 400
+      y: 335
+    uc-history:
+      x: 665
+      y: 335
+    uc-identitystatus:
+      x: 110
+      y: 335
+  edges: {}
+  sizes:
+    gateway:
+      w: 230
+      h: 75
+    permission-api:
+      w: 190
+      h: 75
+    uc-explain:
+      w: 200
+      h: 75
+    uc-history:
+      w: 180
+      h: 75
+    uc-identitystatus:
+      w: 200
+      h: 75
