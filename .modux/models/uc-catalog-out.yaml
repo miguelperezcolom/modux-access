@@ -1,0 +1,8 @@
+id: uc-catalog-out
+name: CatalogReport
+projectId: access
+fields:
+  - id: uc-catalog-out-details
+    name: details
+    basicType: true
+    type: string

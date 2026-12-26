@@ -1,0 +1,42 @@
+viewId: sistema
+name: Sistema
+memberIds:
+  - svc
+  - bc-access
+  - app
+  - db
+  - kc
+geometry:
+  nodes:
+    svc:
+      x: 100
+      y: 80
+    bc-access:
+      x: 150
+      y: 150
+    app:
+      x: 230
+      y: 225
+    db:
+      x: 750
+      y: 100
+    kc:
+      x: 750
+      y: 355
+  edges: {}
+  sizes:
+    svc:
+      w: 500
+      h: 370
+    bc-access:
+      w: 390
+      h: 235
+    app:
+      w: 220
+      h: 75
+    db:
+      w: 170
+      h: 75
+    kc:
+      w: 170
+      h: 75

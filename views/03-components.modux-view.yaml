@@ -1,0 +1,56 @@
+viewId: sistema
+name: Sistema
+memberIds:
+  - app
+  - agg-account
+  - agg-team
+  - agg-accessrole
+  - agg-membership
+  - agg-entitlement
+  - agg-assignment
+geometry:
+  nodes:
+    app:
+      x: 355
+      y: 218
+    agg-account:
+      x: 60
+      y: 60
+    agg-team:
+      x: 380
+      y: 60
+    agg-accessrole:
+      x: 700
+      y: 60
+    agg-membership:
+      x: 60
+      y: 390
+    agg-entitlement:
+      x: 380
+      y: 390
+    agg-assignment:
+      x: 700
+      y: 390
+  edges: {}
+  sizes:
+    app:
+      w: 250
+      h: 75
+    agg-account:
+      w: 200
+      h: 75
+    agg-team:
+      w: 200
+      h: 75
+    agg-accessrole:
+      w: 200
+      h: 75
+    agg-membership:
+      w: 200
+      h: 75
+    agg-entitlement:
+      w: 200
+      h: 75
+    agg-assignment:
+      w: 200
+      h: 75

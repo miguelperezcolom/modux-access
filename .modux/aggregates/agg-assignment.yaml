@@ -1,0 +1,10 @@
+id: agg-assignment
+name: Assignment
+modelId: model-assignment
+invariants:
+  - id: recipient
+    name: Exactly one recipient
+    conditions:
+      - id: recipient-cond
+        expression: (accountId != null && teamId == null) || (accountId == null && teamId != null)
+        errorMessage: Choose either a user or a group

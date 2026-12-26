@@ -1,0 +1,27 @@
+id: app
+name: Administration
+title: Administration
+appType: APP
+menuItems:
+  - id: mi-crud-agg-account
+    label: Accounts
+    aggregateId: agg-account
+  - id: mi-crud-agg-team
+    label: Teams
+    aggregateId: agg-team
+  - id: mi-crud-agg-accessrole
+    label: Roles
+    aggregateId: agg-accessrole
+  - id: mi-crud-agg-membership
+    label: Memberships
+    aggregateId: agg-membership
+  - id: mi-crud-agg-entitlement
+    label: Role permissions
+    aggregateId: agg-entitlement
+  - id: mi-crud-agg-assignment
+    label: Assignments
+    aggregateId: agg-assignment
+  - id: mi-uc-catalog
+    label: Catalog
+    useCaseId: uc-catalog
+identityProviderId: oidc

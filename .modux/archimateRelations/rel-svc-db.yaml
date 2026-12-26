@@ -1,0 +1,5 @@
+id: rel-svc-db
+sourceId: svc
+targetId: db
+type: association
+label: data

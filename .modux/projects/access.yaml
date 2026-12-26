@@ -3,3 +3,5 @@ name: Access
 packageName: es.astra
 outputPath: system
 objective: Manage scoped permissions for people and teams with an external identity provider.
+serviceIds:
+  - svc

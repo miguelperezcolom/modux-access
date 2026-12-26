@@ -1,0 +1,28 @@
+viewId: sistema
+name: Sistema
+memberIds:
+  - person
+  - sys
+  - kc
+geometry:
+  nodes:
+    person:
+      x: 80
+      y: 215
+    sys:
+      x: 400
+      y: 190
+    kc:
+      x: 760
+      y: 215
+  edges: {}
+  sizes:
+    person:
+      w: 170
+      h: 75
+    sys:
+      w: 220
+      h: 125
+    kc:
+      w: 170
+      h: 75

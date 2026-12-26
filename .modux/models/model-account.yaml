@@ -1,0 +1,12 @@
+id: model-account
+name: Account
+fields:
+  - id: agg-account-email
+    name: email
+    basicType: true
+    type: string
+    validations:
+      - id: agg-account-email-notempty
+        type: NotEmpty
+      - id: agg-account-email-email
+        type: Email

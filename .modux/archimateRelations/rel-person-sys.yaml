@@ -1,0 +1,5 @@
+id: rel-person-sys
+sourceId: person
+targetId: sys
+type: association
+label: uses

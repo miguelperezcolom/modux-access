@@ -1,0 +1,10 @@
+id: model-accessrole
+name: AccessRole
+fields:
+  - id: agg-accessrole-name
+    name: name
+    basicType: true
+    type: string
+    validations:
+      - id: agg-accessrole-name-notempty
+        type: NotEmpty

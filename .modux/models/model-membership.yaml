@@ -1,0 +1,17 @@
+id: model-membership
+name: Membership
+fields:
+  - id: agg-membership-accountId
+    name: accountId
+    basicType: true
+    type: string
+    validations:
+      - id: agg-membership-accountId-notempty
+        type: NotEmpty
+  - id: agg-membership-teamId
+    name: teamId
+    basicType: true
+    type: string
+    validations:
+      - id: agg-membership-teamId-notempty
+        type: NotEmpty

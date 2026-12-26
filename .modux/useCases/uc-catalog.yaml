@@ -1,0 +1,17 @@
+id: uc-catalog
+name: Catalog
+outputModelId: uc-catalog-out
+exposedAsRest: true
+exposedAsUi: true
+steps:
+  - id: uc-catalog-step
+    name: View
+    type: Custom
+    intent: List the permissions available to roles
+scenarios:
+  - id: sc-ActiveOnly
+    name: ActiveOnly
+    text: A retired permission cannot be assigned
+  - id: sc-SingleRecipient
+    name: SingleRecipient
+    text: An assignment requires exactly one recipient

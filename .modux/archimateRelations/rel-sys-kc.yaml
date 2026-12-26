@@ -1,0 +1,5 @@
+id: rel-sys-kc
+sourceId: sys
+targetId: kc
+type: association
+label: identity

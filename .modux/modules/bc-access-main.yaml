@@ -1,0 +1,4 @@
+id: bc-access-main
+name: Access
+boundedContextId: bc-access
+main: true

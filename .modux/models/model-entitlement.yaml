@@ -1,0 +1,17 @@
+id: model-entitlement
+name: Entitlement
+fields:
+  - id: agg-entitlement-accessRoleId
+    name: accessRoleId
+    basicType: true
+    type: string
+    validations:
+      - id: agg-entitlement-accessRoleId-notempty
+        type: NotEmpty
+  - id: agg-entitlement-permission
+    name: permission
+    basicType: true
+    type: string
+    validations:
+      - id: agg-entitlement-permission-notempty
+        type: NotEmpty

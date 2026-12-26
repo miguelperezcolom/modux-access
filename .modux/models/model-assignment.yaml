@@ -1,0 +1,25 @@
+id: model-assignment
+name: Assignment
+fields:
+  - id: agg-assignment-accessRoleId
+    name: accessRoleId
+    basicType: true
+    type: string
+    validations:
+      - id: agg-assignment-accessRoleId-notempty
+        type: NotEmpty
+  - id: agg-assignment-accountId
+    name: accountId
+    basicType: true
+    type: string
+  - id: agg-assignment-teamId
+    name: teamId
+    basicType: true
+    type: string
+  - id: agg-assignment-scope
+    name: scope
+    basicType: true
+    type: string
+    validations:
+      - id: agg-assignment-scope-notempty
+        type: NotEmpty

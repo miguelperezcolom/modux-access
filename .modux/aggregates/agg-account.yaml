@@ -1,0 +1,5 @@
+id: agg-account
+name: Account
+modelId: model-account
+uniqueKeys:
+  - - email

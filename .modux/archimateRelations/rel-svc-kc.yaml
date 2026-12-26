@@ -1,0 +1,5 @@
+id: rel-svc-kc
+sourceId: svc
+targetId: kc
+type: association
+label: provisioning

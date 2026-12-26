@@ -1,0 +1,10 @@
+id: model-team
+name: Team
+fields:
+  - id: agg-team-name
+    name: name
+    basicType: true
+    type: string
+    validations:
+      - id: agg-team-name-notempty
+        type: NotEmpty

@@ -1,0 +1,14 @@
+id: bc-access
+name: Access
+subdomainType: CORE
+uiAdapterIds:
+  - app
+aggregateIds:
+  - agg-account
+  - agg-team
+  - agg-accessrole
+  - agg-membership
+  - agg-entitlement
+  - agg-assignment
+useCaseIds:
+  - uc-catalog

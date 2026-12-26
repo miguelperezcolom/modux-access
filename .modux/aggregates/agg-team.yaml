@@ -1,0 +1,5 @@
+id: agg-team
+name: Team
+modelId: model-team
+uniqueKeys:
+  - - name

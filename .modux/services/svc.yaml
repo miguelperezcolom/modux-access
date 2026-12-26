@@ -1,0 +1,5 @@
+id: svc
+name: Control
+port: 18542
+moduleIds:
+  - bc-access-main
