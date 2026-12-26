@@ -37,6 +37,7 @@ if __name__=='__main__':
                 dict(clientId='synchronizer',serviceAccountsEnabled=True,standardFlowEnabled=False,
                     secret=os.environ['SYNC_SECRET'])],
             users=[fixture('admin@example.test'),fixture('reader@example.test')]),token=token)
+    admin("",dict(smtpServer={"host":"mail","port":"1025","from":"access@example.test"}),"PUT")
     def client(name): return admin('/clients?clientId='+name)[0]['id']
     management='/clients/'+client('realm-management')
     account=admin('/clients/'+client('synchronizer')+'/service-account-user')['id']

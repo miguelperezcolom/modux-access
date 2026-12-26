@@ -1,0 +1,8 @@
+id: uc-identitystatus-out
+name: IdentityStatusReport
+projectId: access
+fields:
+  - id: uc-identitystatus-out-details
+    name: details
+    basicType: true
+    type: string

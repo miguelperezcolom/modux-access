@@ -30,4 +30,7 @@ menuItems:
   - id: mi-uc-history
     label: History
     useCaseId: uc-history
+  - id: mi-uc-identitystatus
+    label: Identity status
+    useCaseId: uc-identitystatus
 identityProviderId: oidc

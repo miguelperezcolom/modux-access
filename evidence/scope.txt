@@ -1,0 +1,2 @@
+    - text: "Details: Effective permissions — orders.cancel in store:palma via Supervisor through Afternoon (#2)"
+200 {"details":"Effective permissions — none"}

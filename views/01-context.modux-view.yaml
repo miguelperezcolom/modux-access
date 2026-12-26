@@ -1,5 +1,5 @@
-viewId: sistema
-name: Sistema
+viewId: 01-context
+name: context
 memberIds:
   - person
   - sys

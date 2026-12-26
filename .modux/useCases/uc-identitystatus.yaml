@@ -1,0 +1,15 @@
+id: uc-identitystatus
+name: IdentityStatus
+inputModelId: uc-identitystatus-in
+outputModelId: uc-identitystatus-out
+exposedAsRest: true
+exposedAsUi: true
+steps:
+  - id: uc-identitystatus-step
+    name: View
+    type: Custom
+    intent: Report local status, retry owner, last attempt and Keycloak confirmation
+scenarios:
+  - id: sc-Pending
+    name: Pending
+    text: A pending deactivation is already effective locally

@@ -8,6 +8,9 @@ services:
       POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?}
     ports: ["127.0.0.1:18544:5432"]
     volumes: ["datos:/var/lib/postgresql/data"]
+  mail:
+    image: axllent/mailpit:v1.27.8
+    ports: ["127.0.0.1:18545:8025"]
   kc:
     image: quay.io/keycloak/keycloak:26.3.5
     command: start-dev

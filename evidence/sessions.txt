@@ -1,0 +1,2 @@
+bob@example.test 7501d660-5dbc-4012-85fd-edbfb056c166 enabled True sessions 1
+bob@example.test 7501d660-5dbc-4012-85fd-edbfb056c166 enabled False sessions 0

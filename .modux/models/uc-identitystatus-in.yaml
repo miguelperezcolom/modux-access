@@ -1,0 +1,8 @@
+id: uc-identitystatus-in
+name: IdentityStatusData
+projectId: access
+fields:
+  - id: uc-identitystatus-in-email
+    name: email
+    basicType: true
+    type: string

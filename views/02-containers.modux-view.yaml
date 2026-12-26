@@ -1,5 +1,5 @@
-viewId: sistema
-name: Sistema
+viewId: 02-containers
+name: containers
 memberIds:
   - svc
   - bc-access

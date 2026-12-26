@@ -1,5 +1,5 @@
-viewId: sistema
-name: Sistema
+viewId: 03-components
+name: components
 memberIds:
   - app
   - agg-account
