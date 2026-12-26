@@ -1,0 +1,22 @@
+BEGIN
+LOCK TABLE
+CREATE TABLE
+DO
+INSERT 0 1
+                       set_config                        
+---------------------------------------------------------
+ operator:bootstrap/5f0a3225-116b-40e2-b9c6-3c25a027909c
+(1 row)
+
+INSERT 0 1
+UPDATE 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+COMMIT
+BEGIN
+LOCK TABLE
+CREATE TABLE
+NOTICE:  relation "initial_admin" already exists, skipping
+ERROR:  Initialization is closed
+CONTEXT:  PL/pgSQL function inline_code_block line 5 at RAISE
