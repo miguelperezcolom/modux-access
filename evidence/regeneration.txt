@@ -1,0 +1,1 @@
+[WARNING] Generated file was edited by hand and is being overwritten: control/control-custom/pom.xml — put custom logic in the *-custom module instead.

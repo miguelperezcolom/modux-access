@@ -1,0 +1,8 @@
+id: uc-history-out
+name: HistoryReport
+projectId: access
+fields:
+  - id: uc-history-out-details
+    name: details
+    basicType: true
+    type: string

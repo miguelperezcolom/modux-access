@@ -13,3 +13,4 @@ aggregateIds:
 useCaseIds:
   - uc-catalog
   - uc-explain
+  - uc-history

@@ -1,0 +1,8 @@
+id: uc-history-in
+name: HistoryData
+projectId: access
+fields:
+  - id: uc-history-in-search
+    name: search
+    basicType: true
+    type: string

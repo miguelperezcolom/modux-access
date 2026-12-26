@@ -1,0 +1,15 @@
+id: uc-history
+name: History
+inputModelId: uc-history-in
+outputModelId: uc-history-out
+exposedAsRest: true
+exposedAsUi: true
+steps:
+  - id: uc-history-step
+    name: View
+    type: Custom
+    intent: List the latest changes with actor, time, previous and current values
+scenarios:
+  - id: sc-Attribution
+    name: Attribution
+    text: Only a verified local identity or named worker can write a change

@@ -27,4 +27,7 @@ menuItems:
   - id: mi-uc-explain
     label: Explain
     useCaseId: uc-explain
+  - id: mi-uc-history
+    label: History
+    useCaseId: uc-history
 identityProviderId: oidc
