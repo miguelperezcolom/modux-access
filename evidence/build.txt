@@ -1,0 +1,14 @@
+[INFO] Modux: model checked — 0 error(s), 0 warning(s)
+[INFO] BUILD SUCCESS
+[INFO] Modux: model checked — 0 error(s), 0 warning(s)
+[INFO] BUILD SUCCESS
+Pass 1 preserved every custom source
+[INFO] Modux: model checked — 0 error(s), 0 warning(s)
+[INFO] BUILD SUCCESS
+Pass 2 preserved every custom source
+[INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] BUILD SUCCESS
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 1
+[INFO] BUILD SUCCESS

@@ -1,0 +1,13 @@
+2026-12-26 17:24:32.752681+00|operator:bootstrap/5f0a3225-116b-40e2-b9c6-3c25a027909c|INSERT|account_entity|{"id": 1, "col_email": "admin@example.test"}
+2026-12-26 17:24:32.758085+00|operator:bootstrap/5f0a3225-116b-40e2-b9c6-3c25a027909c|INSERT|access_role_entity|{"id": 1, "col_name": "Administrator"}
+2026-12-26 17:24:32.759506+00|operator:bootstrap/5f0a3225-116b-40e2-b9c6-3c25a027909c|INSERT|entitlement_entity|{"id": 1, "role": 1, "col_permission": "access.administer", "col_access_role_id": "1"}
+2026-12-26 17:24:32.760915+00|operator:bootstrap/5f0a3225-116b-40e2-b9c6-3c25a027909c|INSERT|assignment_entity|{"id": 1, "role": 1, "team": null, "person": 1, "col_scope": "*", "col_team_id": null, "col_account_id": "1", "col_access_role_id": "1"}
+2026-12-26 17:25:03.077524+00|5f0a3225-116b-40e2-b9c6-3c25a027909c|INSERT|account_entity|{"id": 2, "col_email": "casey@example.test"}
+2026-12-26 17:25:04.212269+00|5f0a3225-116b-40e2-b9c6-3c25a027909c|INSERT|team_entity|{"id": 1, "col_name": "Afternoon"}
+2026-12-26 17:25:05.624562+00|5f0a3225-116b-40e2-b9c6-3c25a027909c|INSERT|access_role_entity|{"id": 2, "col_name": "Supervisor"}
+2026-12-26 17:25:07.763025+00|5f0a3225-116b-40e2-b9c6-3c25a027909c|INSERT|membership_entity|{"id": 1, "team": 1, "person": 2, "col_team_id": "1", "col_account_id": "2"}
+2026-12-26 17:25:09.550011+00|5f0a3225-116b-40e2-b9c6-3c25a027909c|INSERT|entitlement_entity|{"id": 2, "role": 2, "col_permission": "orders.cancel", "col_access_role_id": "2"}
+2026-12-26 17:25:11.730788+00|5f0a3225-116b-40e2-b9c6-3c25a027909c|INSERT|assignment_entity|{"id": 2, "role": 2, "team": null, "person": 2, "col_scope": "store:palma", "col_team_id": null, "col_account_id": "2", "col_access_role_id": "2"}
+2026-12-26 17:25:13.902949+00|5f0a3225-116b-40e2-b9c6-3c25a027909c|INSERT|assignment_entity|{"id": 3, "role": 2, "team": 1, "person": null, "col_scope": "store:palma", "col_team_id": "1", "col_account_id": null, "col_access_role_id": "2"}
+2026-12-26 17:25:16.098901+00|5f0a3225-116b-40e2-b9c6-3c25a027909c|INSERT|assignment_entity|{"id": 4, "role": 2, "team": null, "person": 1, "col_scope": "store:palma", "col_team_id": null, "col_account_id": "1", "col_access_role_id": "2"}
+2026-12-26 17:25:20.372271+00|5f0a3225-116b-40e2-b9c6-3c25a027909c|DELETE|assignment_entity|{"id": 2, "role": 2, "team": null, "person": 2, "col_scope": "store:palma", "col_team_id": null, "col_account_id": "2", "col_access_role_id": "2"}
