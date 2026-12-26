@@ -10,8 +10,11 @@ public final class PermissionCheck {
     private final Map<String,Map<String,Integer>> active=new HashMap<>();
 
     public PermissionCheck() {
-        var catalog=JsonMapper.builder().build().readTree(
-            Objects.requireNonNull(getClass().getResourceAsStream("/permissions.json")));
+        this(PermissionCheck.class.getResourceAsStream("/permissions.json"));
+    }
+
+    PermissionCheck(java.io.InputStream source) {
+        var catalog=JsonMapper.builder().build().readTree(Objects.requireNonNull(source));
         catalog.properties().forEach(entry->{
             var bits=entry.getValue().required("bits");
             var names=new HashMap<String,Integer>();
@@ -27,8 +30,13 @@ public final class PermissionCheck {
         Integer bit=active.getOrDefault(context,Map.of()).get(permission);
         if (bit==null || !(jwt.getToken().getClaims().get("perm") instanceof Map<?,?> areas)
             || !(areas.get(context) instanceof Map<?,?> grants)
-            || !(grants.get("v") instanceof Number v) || v.intValue()<1) return false;
+            || !version(grants.get("v"))) return false;
         return contains(grants.get("*"),bit) || contains(grants.get(scope),bit);
+    }
+
+    private static boolean version(Object value) {
+        return value instanceof Integer i && i > 0
+            || value instanceof Long l && l > 0 && l <= Integer.MAX_VALUE;
     }
 
     private boolean contains(Object value,int bit) {

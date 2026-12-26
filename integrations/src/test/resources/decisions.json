@@ -1,0 +1,28 @@
+{
+  "catalog": {
+    "shop": {"v":2,"bits":["a","b","c","d","e","x","y","z",null,"bulk"]},
+    "other": {"v":1,"bits":["a"]}
+  },
+  "perm": {
+    "shop": {"v":2,"*":"4A","store:palma":"Bw","store:madrid":"HA","store:warehouse":"AAM"}
+  },
+  "decisions": [
+    {"scope":"store:palma","allow":["a","b","c","x","y","z"]},
+    {"scope":"store:madrid","allow":["c","d","e","x","y","z"]},
+    {"scope":"store:other","allow":["x","y","z"]},
+    {"scope":"*","allow":["x","y","z"]},
+    {"scope":"store:warehouse","allow":["x","y","z","bulk"]},
+    {"scope":"store:","allow":[]},
+    {"scope":"Store:palma","allow":[]}
+  ],
+  "versions": [
+    {"v":1,"allowed":true},
+    {"v":3,"allowed":true},
+    {"v":0,"allowed":false},
+    {"v":-1,"allowed":false},
+    {"v":1.5,"allowed":false},
+    {"v":true,"allowed":false},
+    {"v":"2","allowed":false},
+    {"v":null,"allowed":false}
+  ]
+}
