@@ -6,9 +6,12 @@
     <version>4.0.11</version>
     <relativePath/>
   </parent>
-  <groupId>es.astra</groupId>
-  <artifactId>permission-spring</artifactId>
+  <groupId>io.mateu.modux</groupId>
+  <artifactId>modux-permissions</artifactId>
   <version>0.1.0</version>
+  <name>Modux permissions</name>
+  <description>Locally managed permissions: the wire format, the server-side checks and the gateway's token exchange</description>
+  <properties><java.version>21</java.version></properties>
   <dependencyManagement><dependencies>
     <dependency>
       <groupId>org.springframework.cloud</groupId><artifactId>spring-cloud-dependencies</artifactId>
@@ -17,9 +20,12 @@
   </dependencies></dependencyManagement>
   <dependencies>
     <dependency><groupId>tools.jackson.core</groupId><artifactId>jackson-databind</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-oauth2-resource-server</artifactId></dependency>
+    <dependency><groupId>org.springframework</groupId><artifactId>spring-aop</artifactId></dependency>
+    <!-- only what the application already has: a servlet service, a servlet gateway or a reactive one -->
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webmvc</artifactId><optional>true</optional></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-webflux</artifactId><optional>true</optional></dependency>
     <dependency><groupId>org.springframework.cloud</groupId><artifactId>spring-cloud-gateway-server-webflux</artifactId><optional>true</optional></dependency>
-    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-oauth2-resource-server</artifactId></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
   </dependencies>
 </project>

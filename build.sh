@@ -26,4 +26,4 @@ for pass in 1 2; do
 done
 mvn -B -f system/control test
 mvn -B -f system/control package -DskipTests
-mvn -B -f integrations package
+mvn -B -f permissions install
