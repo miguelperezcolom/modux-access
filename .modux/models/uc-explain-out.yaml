@@ -1,0 +1,8 @@
+id: uc-explain-out
+name: ExplainReport
+projectId: access
+fields:
+  - id: uc-explain-out-details
+    name: details
+    basicType: true
+    type: string

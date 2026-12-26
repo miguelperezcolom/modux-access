@@ -1,38 +1,50 @@
 package es.astra.custom;
 
-import org.springframework.context.annotation.*;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+import java.io.IOException;
+import java.util.List;
 import org.springframework.core.annotation.Order;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.oauth2.core.oidc.user.OidcUser;
-import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.authorization.AuthorizationDecision;
-import java.util.List;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
 
-@Configuration
-class Access {
-    static String subject(Authentication a) {
-        if (a instanceof JwtAuthenticationToken j) return j.getToken().getSubject();
-        return a != null && a.getPrincipal() instanceof OidcUser o ? o.getSubject() : null;
+// Workaround after generated OIDC authentication. Discard external authorities.
+// The custom module only sees security-core at compile time. Require a verified
+// OIDC/JWT principal with a subject, never a username-only cookie.
+@Component @Order(-50)
+class Access extends OncePerRequestFilter {
+    private final JdbcTemplate db;
+    Access(JdbcTemplate db) { this.db=db; }
+
+    static String subject() {
+        var auth=SecurityContextHolder.getContext().getAuthentication();
+        if (auth==null || !auth.isAuthenticated()) return null;
+        Object user=auth.getPrincipal();
+        try {
+            return (String)user.getClass().getMethod("getSubject").invoke(user);
+        } catch (ReflectiveOperationException e) {
+            return null;
+        }
     }
 
-    // Workaround: authorize by local grants at every request, including Mateu sync.
-    @Bean @Order(0)
-    SecurityFilterChain local(HttpSecurity http, JdbcTemplate db) throws Exception {
-        return http.securityMatcher(req -> true)
-            .csrf(c -> c.ignoringRequestMatchers("/mateu/**","/*/mateu/**","/v1/**"))
-            .authorizeHttpRequests(r -> r.requestMatchers("/login/**","/oauth2/**","/error").permitAll()
-                .anyRequest().access((auth, ctx) -> {
-                    String sub = subject(auth.get());
-                    return new AuthorizationDecision(sub != null && Boolean.TRUE.equals(db.queryForObject(
-                        "select exists(select from grants where subject=? and permission='access.administer' and scope='*')",
-                        Boolean.class,sub)));
-                }))
-            .oauth2Login(l -> l.defaultSuccessUrl("/",true))
-            .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(
-                token -> new JwtAuthenticationToken(token,List.of()))))
-            .build();
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
+            throws ServletException, IOException {
+        String sub=subject();
+        if (sub==null || !Boolean.TRUE.equals(db.queryForObject(
+                "select exists(select from grants where subject=? and permission='access.administer' and scope='*')",
+                Boolean.class,sub))) {
+            response.setStatus(403);
+            response.getWriter().write("Access denied");
+            return;
+        }
+        var original=SecurityContextHolder.getContext();
+        var local=SecurityContextHolder.createEmptyContext();
+        local.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(sub,null,List.of()));
+        SecurityContextHolder.setContext(local);
+        try { chain.doFilter(request,response); }
+        finally { SecurityContextHolder.setContext(original); }
     }
 }

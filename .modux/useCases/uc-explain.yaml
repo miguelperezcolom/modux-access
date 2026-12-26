@@ -1,0 +1,18 @@
+id: uc-explain
+name: Explain
+inputModelId: uc-explain-in
+outputModelId: uc-explain-out
+exposedAsRest: true
+exposedAsUi: true
+steps:
+  - id: uc-explain-step
+    name: View
+    type: Custom
+    intent: Show each path and preview what remains without an assignment
+scenarios:
+  - id: sc-TwoPaths
+    name: TwoPaths
+    text: Removing the direct grant keeps the Afternoon team path
+  - id: sc-PalmaOnly
+    name: PalmaOnly
+    text: A Palma assignment does not apply to Ibiza

@@ -2,3 +2,4 @@ system/
 target/
 *.env
 .modux/*.json
+__pycache__/

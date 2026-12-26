@@ -1,0 +1,16 @@
+id: uc-explain-in
+name: ExplainData
+projectId: access
+fields:
+  - id: uc-explain-in-email
+    name: email
+    basicType: true
+    type: string
+  - id: uc-explain-in-scope
+    name: scope
+    basicType: true
+    type: string
+  - id: uc-explain-in-excludeAssignment
+    name: excludeAssignment
+    basicType: true
+    type: string

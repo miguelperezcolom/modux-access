@@ -12,3 +12,4 @@ aggregateIds:
   - agg-assignment
 useCaseIds:
   - uc-catalog
+  - uc-explain

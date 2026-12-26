@@ -24,4 +24,7 @@ menuItems:
   - id: mi-uc-catalog
     label: Catalog
     useCaseId: uc-catalog
+  - id: mi-uc-explain
+    label: Explain
+    useCaseId: uc-explain
 identityProviderId: oidc
