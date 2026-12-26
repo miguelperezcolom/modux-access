@@ -104,4 +104,35 @@ class Provisioning {
                 """,subject,retry,result,job.person(),job.active());
         });
     }
+
+    // Out-of-band changes are reported, never automatically repaired.
+    @Scheduled(initialDelay=8000,fixedDelay=60000)
+    public void reconcile() {
+        var jobs=db.query("""
+            select person,col_email,external_ref,subject,active from identity join account_entity on id=person
+            where not pending and subject is not null
+            """,(r,n)->new Job(r.getLong(1),r.getString(2),"astra-"+r.getString(3),r.getString(4),r.getBoolean(5)));
+        if (jobs.isEmpty()) return;
+        String token;
+        try { token=token(); } catch(Exception unavailable) { return; }
+        for (Job job:jobs) {
+            String difference;
+            try {
+                var user=call("GET",USERS+"/"+job.subject(),token,null);
+                difference=job.active()!=user.path("enabled").asBoolean() ||
+                    !job.email().equalsIgnoreCase(user.path("email").asText())?"Keycloak state differs":null;
+            } catch (RemoteFailure e) {
+                if (e.status!=404) return;
+                difference="Missing in Keycloak";
+            } catch (Exception unavailable) { return; }
+            String result=difference;
+            tx.executeWithoutResult(s->{
+                db.queryForObject("select set_config('app.actor','worker:reconciliation',true)",String.class);
+                db.update("""
+                    update identity set discrepancy=? where person=? and not pending and active=?
+                    and discrepancy is distinct from ?
+                    """,result,job.person(),job.active(),result);
+            });
+        }
+    }
 }

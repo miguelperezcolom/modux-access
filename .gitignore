@@ -1,5 +1,13 @@
-system/
+system/*
+!system/control/
+system/control/*
+!system/control/control-custom/
+system/control/control-custom/*
+!system/control/control-custom/src/
 target/
 *.env
 .modux/*.json
 __pycache__/
+*.jwt
+*.pem
+.local/

@@ -49,5 +49,5 @@ if __name__=='__main__':
             secret=os.environ['GATEWAY_SECRET'],protocolMappers=[dict(name='control audience',
             protocol='openid-connect',protocolMapper='oidc-audience-mapper',
             config={'included.client.audience':'control','access.token.claim':'true'})]))
-    with open('../gateway.sub','w') as f:
+    with open('.local/gateway.sub','w') as f:
         print(admin('/clients/'+client(gateway)+'/service-account-user')['id'],file=f)

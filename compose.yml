@@ -1,4 +1,4 @@
-name: astra-accesos
+name: astra-access
 services:
   db:
     image: postgres:17-alpine
@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: user_app
       POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?}
     ports: ["127.0.0.1:18544:5432"]
-    volumes: ["datos:/var/lib/postgresql/data"]
+    volumes: ["data:/var/lib/postgresql/data"]
   mail:
     image: axllent/mailpit:v1.27.8
     ports: ["127.0.0.1:18545:8025"]
@@ -18,7 +18,7 @@ services:
       KC_BOOTSTRAP_ADMIN_USERNAME: provision
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${PROVISION_PASSWORD:?}
     ports: ["127.0.0.1:18543:8080"]
-    volumes: ["identidad:/opt/keycloak/data"]
+    volumes: ["identity:/opt/keycloak/data"]
 volumes:
-  datos:
-  identidad:
+  data:
+  identity:

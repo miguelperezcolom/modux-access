@@ -14,10 +14,10 @@ public record DefaultIdentityStatusSteps(JdbcTemplate db) implements IdentitySta
     public IdentityStatusResult view(IdentityStatusCommand command) {
         String email=command.email()==null?"":command.email().trim();
         var rows=db.query("""
-            select col_email,active,pending,attempted,outcome from identity
+            select col_email,active,pending,attempted,outcome,discrepancy from identity
             join account_entity on id=person where ?='' or lower(col_email)=lower(?)
             order by pending desc,person desc limit 50
-            """,(r,n)->r.getString(1)+" — "+status(r.getBoolean(2),r.getBoolean(3))
+            """,(r,n)->r.getString(1)+" — "+(r.getString(6)==null || r.getBoolean(3)?status(r.getBoolean(2),r.getBoolean(3)):r.getString(6)+" · review required")
                 +" · synchronizer · "+(r.getTimestamp(4)==null?"no attempts yet":r.getTimestamp(4).toInstant())
                 +" · "+java.util.Objects.toString(r.getString(5),"queued"),email,email);
         return new IdentityStatusResult(rows.isEmpty()?"No account":String.join(" ◆ ",rows));

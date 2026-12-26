@@ -1,9 +1,9 @@
 #!/bin/bash
 # Run from this directory once, after Flyway. No network bootstrap endpoint.
 set -eu
-subject=$(cat ../initial.sub)
+subject=$(cat .local/initial.sub)
 [[ $subject =~ ^[0-9a-f-]{36}$ ]] || exit 1
-docker exec -i astra-accesos-db-1 psql -U user_app -d "${DATABASE:-access}" -v ON_ERROR_STOP=1 -v sub="$subject" <<'SQL'
+docker exec -i astra-access-db-1 psql -U user_app -d "${DATABASE:-access}" -v ON_ERROR_STOP=1 -v sub="$subject" <<'SQL'
 begin;
 lock table account_entity,access_role_entity,assignment_entity in access exclusive mode;
 create table if not exists initial_admin(singleton boolean primary key check(singleton), subject text not null);
