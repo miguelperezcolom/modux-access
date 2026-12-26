@@ -15,6 +15,10 @@ useCaseIds:
   - uc-explain
   - uc-history
   - uc-identitystatus
+  - uc-disable
+  - uc-withdrawal-assignment
+  - uc-withdrawal-membership
+  - uc-withdrawal-entitlement
 permissionCatalog:
   context: access
   permissions:

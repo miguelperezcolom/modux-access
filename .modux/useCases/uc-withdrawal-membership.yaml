@@ -1,0 +1,10 @@
+id: uc-withdrawal-membership
+name: MembershipWithdrawal
+inputModelId: uc-withdrawal-in
+outputModelId: uc-withdrawal-out
+permissionId: perm-access-view
+steps:
+  - id: uc-withdrawal-membership-step
+    name: preview
+    type: Custom
+    intent: Tell who would lose which permission without a team membership, and what they keep and why

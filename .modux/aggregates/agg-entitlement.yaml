@@ -6,3 +6,7 @@ permissions:
   createPermissionId: perm-access-administer
   updatePermissionId: perm-access-administer
   deletePermissionId: perm-access-administer
+deletion:
+  title: Remove
+  confirm: Take this permission out of the role?
+  previewUseCaseId: uc-withdrawal-entitlement

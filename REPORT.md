@@ -44,3 +44,17 @@ The custom tree has **27 files and 810 lines** including 476 main Java, 117 SQL 
 Keep permanent bit positions, explicit scope and additive paths. Require a reviewed catalog migration and consumer parity tests. Distinguish immediate local withdrawal from previously issued JWTs, valid for up to five minutes. Add a revocation channel before relying on instant downstream withdrawal. Measure the encoded header before choosing a reference threshold. The filter currently fails closed on lookup failure and has no oversized-token reference fallback. A cache needs an explicit stale-grant policy.
 
 This is a single-worker local deployment. Remote mail delivery is at least once. Concurrent workers, production key rotation, external read-only directories, last-admin recovery and full invitation redemption were not tested. Delete retains disabled accounts in the list. Use Identity status for state. History shows the latest 25 matches. A preview is separate from deletion.
+
+## Since then
+
+The rest of this report describes Modux 3591e223. In the branch `feat/access` of Modux:
+
+| Gap | Now |
+|---|---|
+| 1 · Per-action policy | A project can bring its own permissions: screens and API ask for the same one, and a list offers only what the person may do. |
+| 2 · Deleting an account | The account has a lifecycle and **Disable** is its operation. It cannot be deleted. Foreign keys are still SQL of ours. |
+| 3 · Owned dependencies | `dependencies.xml` in the custom module survives the regeneration. |
+| 6 · Removal dialog | `deletion:` in the aggregate gives the button its name and runs a use case whose answer is shown before deleting. |
+| 7 · Greeting | It follows the locale of the application. |
+
+Gaps 4 and 5 (grants with provenance, durable work and history) are still custom code.

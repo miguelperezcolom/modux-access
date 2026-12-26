@@ -1,0 +1,5 @@
+id: uc-withdrawal-out
+name: WithdrawalReport
+projectId: access
+fields:
+  - {id: uc-withdrawal-out-details, name: details, basicType: true, type: string}

@@ -1,0 +1,10 @@
+id: uc-withdrawal-entitlement
+name: EntitlementWithdrawal
+inputModelId: uc-withdrawal-in
+outputModelId: uc-withdrawal-out
+permissionId: perm-access-view
+steps:
+  - id: uc-withdrawal-entitlement-step
+    name: preview
+    type: Custom
+    intent: Tell who would lose which permission without a permission of a role, and what they keep and why

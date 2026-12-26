@@ -1,0 +1,5 @@
+id: enum-account-status
+name: AccountStatus
+values:
+  - {id: ACTIVE, name: ACTIVE}
+  - {id: DISABLED, name: DISABLED}

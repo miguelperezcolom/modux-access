@@ -27,8 +27,8 @@ Mail goes to [local Mailpit](http://localhost:18645). Keycloak runs in developme
 1. In **Accounts**, create a fictional user with a unique email. In **Identity status**, submit their email to check delivery. Keycloak handles password setup.
 2. Create an Afternoon team and a Supervisor role. In **Memberships**, add the user to Afternoon. In **Catalog**, leave Id blank and click Catalog.
 3. In **Role permissions**, assign `orders.cancel` to Supervisor. Use **Assignments** to grant Supervisor twice in `store:palma`, once to the account and once to Afternoon. Use exactly one recipient per assignment. A scope of `*` applies everywhere.
-4. In **Explain**, enter the email. Leave Scope blank for all paths. Copy an assignment number into Exclude assignment to preview removal. Delete the corresponding row in **Assignments**, then clear the exclusion and run Explain again. **History** searches the 25 most recent matching changes.
-5. The Accounts **Delete** action disables the user and preserves the row. Check **Identity status** for the authoritative state. Removing an account from a team or removing an assignment takes effect on the next local lookup.
+4. In **Explain**, enter the email. Leave Scope blank for all paths. Copy an assignment number into Exclude assignment to preview removal. **Withdraw** the corresponding row in **Assignments**, then clear the exclusion and run Explain again. **History** searches the 25 most recent matching changes.
+5. The Accounts **Disable** action disables the user and keeps the row and its history; an account cannot be deleted. Check **Identity status** for what the provider has confirmed. **Withdraw** in Assignments, and **Remove** in Memberships and Role permissions, first show what each person would lose, what they keep and why. Removing an account from a team or removing an assignment takes effect on the next local lookup.
 
 ## Portable permission previews
 

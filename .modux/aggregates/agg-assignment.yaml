@@ -13,3 +13,7 @@ permissions:
   createPermissionId: perm-access-administer
   updatePermissionId: perm-access-administer
   deletePermissionId: perm-access-administer
+deletion:
+  title: Withdraw
+  confirm: Withdraw this assignment?
+  previewUseCaseId: uc-withdrawal-assignment

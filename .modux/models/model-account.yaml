@@ -10,3 +10,4 @@ fields:
         type: NotEmpty
       - id: agg-account-email-email
         type: Email
+  - {id: agg-account-status, name: status, enumId: enum-account-status, label: Status, readOnly: true}
