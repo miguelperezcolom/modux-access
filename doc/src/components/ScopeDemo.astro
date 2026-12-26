@@ -1,0 +1,50 @@
+---
+const names = 'abcdexyz'.split('');
+---
+<section class="demo" aria-label="Permission example">
+  <div class="stores" role="group" aria-label="Choose a store">
+    {['Palma', 'Madrid', 'Barcelona'].map((store, i) =>
+      <button type="button" aria-pressed={i === 0} data-value={[7, 28, 0][i]}>{store}</button>)}
+  </div>
+  <label><input type="checkbox" checked /> Include global assignment (x, y, z)</label>
+  <div class="bits" aria-hidden="true">
+    {names.map((letter, i) => <span class:list={{ active: !!(231 & (1 << i)) }}>{letter}</span>)}
+  </div>
+  <output aria-live="polite">Palma grants a, b, c, x, y, z.</output>
+  <code>00000111 | 11100000 = 11100111</code>
+</section>
+<style>
+  .demo { border:1px solid var(--sl-color-gray-5); padding:1.2rem; border-radius:1rem; }
+  .stores, .bits { display:flex; flex-wrap:wrap; gap:.4rem; }
+  .demo button, .bits span { margin:0; border-radius:.45rem; color:var(--sl-color-white); background:var(--sl-color-gray-6); border:1px solid var(--sl-color-gray-5); }
+  .demo button { font:inherit; font-size:.9rem; cursor:pointer; padding:.3rem .6rem; }
+  .demo button[aria-pressed=true], .bits .active { background:var(--sl-color-accent-high); color:var(--sl-color-black); font-weight:bold; }
+  .bits span { flex:1; text-align:center; font-family:monospace; padding:.3rem 0; }
+  label, output, .demo code { display:block; margin-top:1rem; }
+  .demo code { white-space:normal; font-size:.8rem; }
+</style>
+<script>
+  const demo = document.querySelector<HTMLElement>('.demo')!;
+  const buttons = demo.querySelectorAll('button');
+  const global = demo.querySelector('input')!;
+  const binary = (value: number) => value.toString(2).padStart(8, '0');
+  function update() {
+    const chosen = demo.querySelector<HTMLButtonElement>('[aria-pressed=true]')!;
+    const local = Number(chosen.dataset.value);
+    const all = global.checked ? 224 : 0;
+    const mask = local | all;
+    const names: string[] = [];
+    demo.querySelectorAll('.bits span').forEach((el, i) => {
+      const active = Boolean(mask & (1 << i));
+      el.classList.toggle('active', active);
+      if (active) names.push(el.textContent!);
+    });
+    demo.querySelector('output')!.value = chosen.textContent + ' grants ' + (names.join(', ') || 'no permissions') + '.';
+    demo.querySelector('code')!.textContent = binary(local) + ' | ' + binary(all) + ' = ' + binary(mask);
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    update();
+  }));
+  global.addEventListener('change', update);
+</script>
