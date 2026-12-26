@@ -2,7 +2,7 @@
 
 A local reference application for managing permissions independently of Keycloak. The **Control** service hosts the **Access** bounded context and a generated Mateu administration UI. PostgreSQL stores direct and team assignments, provisioning work and change history.
 
-[Read the field report](REPORT.md) · [Browse the model](.modux) · [Spring integration](integrations) · [Open the permission inspector](https://modux-permission-decoder.netlify.app/) · [Offline version](decoder.html)
+[Read the field report](REPORT.md) · [Browse the model](.modux) · [Spring integration](integrations) · [Python and FastAPI](integrations/python) · [Open the permission inspector](https://modux-permission-decoder.netlify.app/) · [Offline version](decoder.html)
 
 ![Explain the permission retained through a team](screenshots/new-retained.png)
 
