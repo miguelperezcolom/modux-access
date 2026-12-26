@@ -1,0 +1,21 @@
+name: astra-accesos
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: access
+      POSTGRES_USER: user_app
+      POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?}
+    ports: ["127.0.0.1:18544:5432"]
+    volumes: ["datos:/var/lib/postgresql/data"]
+  kc:
+    image: quay.io/keycloak/keycloak:26.3.5
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: provision
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${PROVISION_PASSWORD:?}
+    ports: ["127.0.0.1:18543:8080"]
+    volumes: ["identidad:/opt/keycloak/data"]
+volumes:
+  datos:
+  identidad:
