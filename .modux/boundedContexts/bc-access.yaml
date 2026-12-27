@@ -15,3 +15,12 @@ useCaseIds:
   - uc-explain
   - uc-history
   - uc-identitystatus
+  - uc-disable
+  - uc-withdrawal-assignment
+  - uc-withdrawal-membership
+  - uc-withdrawal-entitlement
+permissionCatalog:
+  context: access
+  permissions:
+    - {id: perm-access-administer, name: access.administer, description: 'Change accounts, teams, roles and assignments'}
+    - {id: perm-access-view, name: access.view, description: 'See them, who may do what and why, and the history'}

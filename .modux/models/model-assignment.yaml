@@ -3,6 +3,7 @@ name: Assignment
 fields:
   - id: agg-assignment-accessRoleId
     name: accessRoleId
+    label: Role
     basicType: true
     type: string
     validations:
@@ -10,10 +11,12 @@ fields:
         type: NotEmpty
   - id: agg-assignment-accountId
     name: accountId
+    label: Account
     basicType: true
     type: string
   - id: agg-assignment-teamId
     name: teamId
+    label: Team
     basicType: true
     type: string
   - id: agg-assignment-scope

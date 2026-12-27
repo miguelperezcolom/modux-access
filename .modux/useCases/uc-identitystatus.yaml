@@ -2,6 +2,7 @@ id: uc-identitystatus
 name: IdentityStatus
 inputModelId: uc-identitystatus-in
 outputModelId: uc-identitystatus-out
+permissionId: perm-access-view
 exposedAsRest: true
 exposedAsUi: true
 steps:

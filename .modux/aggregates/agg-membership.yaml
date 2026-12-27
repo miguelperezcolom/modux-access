@@ -1,3 +1,12 @@
 id: agg-membership
 name: Membership
 modelId: model-membership
+permissions:
+  viewPermissionId: perm-access-view
+  createPermissionId: perm-access-administer
+  updatePermissionId: perm-access-administer
+  deletePermissionId: perm-access-administer
+deletion:
+  title: Remove
+  confirm: Take this person out of the team?
+  previewUseCaseId: uc-withdrawal-membership

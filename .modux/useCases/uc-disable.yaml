@@ -1,0 +1,10 @@
+id: uc-disable
+name: DisableAccount
+title: Disable
+rowActionForAggregateId: agg-account
+confirm: Disable this account? The person loses every permission now and is signed out. The account and its history stay.
+permissionId: perm-access-administer
+steps:
+  - {id: uc-disable-read, name: readAccount, type: ReadAggregate, aggregateId: agg-account}
+  - {id: uc-disable-do, name: disable, type: CallAggregateOperation, aggregateId: agg-account, operationId: op-disable}
+  - {id: uc-disable-save, name: saveAccount, type: SaveAggregate, aggregateId: agg-account}

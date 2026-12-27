@@ -3,6 +3,7 @@ name: Entitlement
 fields:
   - id: agg-entitlement-accessRoleId
     name: accessRoleId
+    label: Role
     basicType: true
     type: string
     validations:

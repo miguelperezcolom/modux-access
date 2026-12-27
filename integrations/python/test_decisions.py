@@ -4,7 +4,7 @@ from pathlib import Path
 
 from permission_check import PermissionCheck
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2] / "permissions"
 FIXTURE = json.loads((ROOT / "src/test/resources/decisions.json").read_text())
 
 
@@ -34,7 +34,7 @@ class Decisions(unittest.TestCase):
             self.assertFalse(self.check.has(claims, "shop", "a", "*"))
 
     def test_packaged_catalog(self):
-        check = PermissionCheck(json.loads((ROOT / "src/main/resources/permissions.json").read_text()))
+        check = PermissionCheck(json.loads((ROOT / "src/test/resources/permissions.json").read_text()))
         claims = {"perm": {"sales": {"v": 2, "*": "AQ", "store:palma": "Bg"}}}
         self.assertTrue(check.has(claims, "sales", "orders.cancel", "store:palma"))
         self.assertFalse(check.has(claims, "sales", "orders.legacy", "store:palma"))

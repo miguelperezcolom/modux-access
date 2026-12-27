@@ -2,6 +2,7 @@ id: uc-history
 name: History
 inputModelId: uc-history-in
 outputModelId: uc-history-out
+permissionId: perm-access-view
 exposedAsRest: true
 exposedAsUi: true
 steps:

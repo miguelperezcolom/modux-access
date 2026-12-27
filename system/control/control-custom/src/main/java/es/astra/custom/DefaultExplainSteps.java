@@ -27,7 +27,7 @@ public record DefaultExplainSteps(JdbcTemplate db) implements ExplainSteps {
     @Override
     public ExplainResult view(ExplainCommand command) {
         var paths=db.query("""
-            select g.assignment,g.permission,r.col_name,t.col_name,g.scope from grants g
+            select g.assignment,g.context||':'||g.permission,r.col_name,t.col_name,g.scope from grants g
             join account_entity a on a.id=g.person join access_role_entity r on r.id=g.role
             left join team_entity t on t.id=g.team
             where lower(a.col_email)=lower(?) order by g.assignment,g.permission

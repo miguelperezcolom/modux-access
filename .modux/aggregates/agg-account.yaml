@@ -3,3 +3,14 @@ name: Account
 modelId: model-account
 uniqueKeys:
   - - email
+operations:
+  - {id: op-disable, name: disable, type: CUSTOM}
+lifecycle:
+  stateField: status
+  initialState: ACTIVE
+  states: [ACTIVE, DISABLED]
+  transitions:
+    - {id: t-disable, fromState: ACTIVE, toState: DISABLED, operationId: op-disable}
+permissions:
+  viewPermissionId: perm-access-view
+  createPermissionId: perm-access-administer

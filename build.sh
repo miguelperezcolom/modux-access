@@ -6,7 +6,8 @@ for part in api code file main parser tree util; do
   MAVEN_OPTS="$MAVEN_OPTS --add-exports=jdk.compiler/com.sun.tools.javac.$part=ALL-UNNAMED"
 done
 if [[ -n "${MODUX_SOURCE:-}" ]]; then
-  [[ $(git -C "$MODUX_SOURCE" rev-parse --short=8 HEAD) == 3591e223 ]]
+  grep -rqs "enum AuthorizationMode" "$MODUX_SOURCE/model-driven-generator/src/main/java" \
+    || { echo "$MODUX_SOURCE has no permissions of its own (authorization.mode: LOCAL_PERMISSIONS)"; exit 1; }
   mvn -B -f "$MODUX_SOURCE/model-driven-generator" install -DskipTests
   mvn -B -f "$MODUX_SOURCE/plugin" install -DskipTests
 fi
@@ -15,6 +16,7 @@ snapshot() {
     shasum -a 256 "$path"
   done
 }
+mvn -B -f permissions install # the services and the gateway use it
 mkdir -p .local
 snapshot >.local/before
 mvn -B modux:validate
@@ -26,4 +28,3 @@ for pass in 1 2; do
 done
 mvn -B -f system/control test
 mvn -B -f system/control package -DskipTests
-mvn -B -f integrations package

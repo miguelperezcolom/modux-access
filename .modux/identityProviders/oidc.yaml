@@ -1,5 +1,5 @@
 id: oidc
-name: Identity
+name: Keycloak
 projectId: access
-issuer: http://127.0.0.1:18543/realms/astra
-publishedByExternalSystemId: kc
+issuer: http://localhost:18643/realms/access
+userManagement: MANAGED

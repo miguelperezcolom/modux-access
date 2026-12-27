@@ -1,0 +1,2 @@
+io.mateu.modux.permissions.PermissionsAutoConfiguration
+io.mateu.modux.permissions.gateway.ServletGatewayAutoConfiguration

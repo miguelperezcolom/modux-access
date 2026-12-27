@@ -1,6 +1,7 @@
 id: uc-catalog
 name: Catalog
 outputModelId: uc-catalog-out
+permissionId: perm-access-view
 exposedAsRest: true
 exposedAsUi: true
 steps:

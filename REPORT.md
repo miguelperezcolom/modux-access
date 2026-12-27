@@ -16,7 +16,7 @@ A clean checkout passed validation, two generations, 32 generated tests and 8 cu
 | 2. Deactivation | Pass | Alice had no grants while Keycloak was down and could not log in after recovery. With Keycloak running, Bob went from one session to zero and remained disabled. [Login](screenshots/disabled.png) · [Sessions](evidence/sessions.txt) |
 | 3. Outage | Pass | Stopped only this stack's Keycloak. Bob's registration and Alice's deactivation persisted. Both completed without resubmission. [Pending](screenshots/pending.png) · [Confirmed](screenshots/confirmed.png) · [Worker](evidence/provisioning.txt) |
 | 4. Two paths | Pass | Removed Casey's direct assignment #2. The remaining grant came through Afternoon #3. [Before](screenshots/new-assignments.png) · [Preview](screenshots/new-preview.png) · [After](screenshots/new-retained.png) |
-| 5. Scope | Pass | Palma retained orders.cancel. Ibiza returned none. The method proxy allowed Palma and denied Ibiza. [Lookup](evidence/scope.txt) · [Test](integrations/src/test/java/es/astra/permissions/PermissionFilterTest.java) |
+| 5. Scope | Pass | Palma retained orders.cancel. Ibiza returned none. The method proxy allowed Palma and denied Ibiza. [Lookup](evidence/scope.txt) · [Test](permissions/src/test/java/io/mateu/modux/permissions/gateway/GatewayTest.java) |
 | 6. Administration | Pass | An authenticated user with no administration grant received 403 on the UI and POST /v1/catalog. [HTTP results](evidence/denied.txt) |
 | 7. Bits | Pass | 65 permissions round-tripped. A shorter catalog ignored unknown positions and the retired bit. [Test](system/control/control-custom/src/test/java/es/astra/custom/CatalogBitContractTest.java) · [API](evidence/permissions.txt) |
 | 8. Attribution | Pass | Subject, UTC time, action and row values recorded for mutations. Bootstrap and workers use distinct actors. [History](screenshots/new-history.png) · [Changes](evidence/administration.txt) · [Retries](evidence/provisioning.txt) |
@@ -44,3 +44,17 @@ The custom tree has **27 files and 810 lines** including 476 main Java, 117 SQL 
 Keep permanent bit positions, explicit scope and additive paths. Require a reviewed catalog migration and consumer parity tests. Distinguish immediate local withdrawal from previously issued JWTs, valid for up to five minutes. Add a revocation channel before relying on instant downstream withdrawal. Measure the encoded header before choosing a reference threshold. The filter currently fails closed on lookup failure and has no oversized-token reference fallback. A cache needs an explicit stale-grant policy.
 
 This is a single-worker local deployment. Remote mail delivery is at least once. Concurrent workers, production key rotation, external read-only directories, last-admin recovery and full invitation redemption were not tested. Delete retains disabled accounts in the list. Use Identity status for state. History shows the latest 25 matches. A preview is separate from deletion.
+
+## Since then
+
+The rest of this report describes Modux 3591e223. In the branch `feat/access` of Modux:
+
+| Gap | Now |
+|---|---|
+| 1 · Per-action policy | A project can bring its own permissions: screens and API ask for the same one, and a list offers only what the person may do. |
+| 2 · Deleting an account | The account has a lifecycle and **Disable** is its operation. It cannot be deleted. Foreign keys are still SQL of ours. |
+| 3 · Owned dependencies | `dependencies.xml` in the custom module survives the regeneration. |
+| 6 · Removal dialog | `deletion:` in the aggregate gives the button its name and runs a use case whose answer is shown before deleting. |
+| 7 · Greeting | It follows the locale of the application. |
+
+Gaps 4 and 5 (grants with provenance, durable work and history) are still custom code.

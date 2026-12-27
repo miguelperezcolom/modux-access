@@ -1,0 +1,10 @@
+id: uc-withdrawal-assignment
+name: AssignmentWithdrawal
+inputModelId: uc-withdrawal-in
+outputModelId: uc-withdrawal-out
+permissionId: perm-access-view
+steps:
+  - id: uc-withdrawal-assignment-step
+    name: preview
+    type: Custom
+    intent: Tell who would lose which permission without an assignment, and what they keep and why

@@ -2,6 +2,7 @@ id: app
 name: Administration
 title: Administration
 appType: APP
+appVariant: HAMBURGUER_MENU
 menuItems:
   - id: mi-crud-agg-account
     label: Accounts
@@ -33,4 +34,6 @@ menuItems:
   - id: mi-uc-identitystatus
     label: Identity status
     useCaseId: uc-identitystatus
-identityProviderId: oidc
+serviceId: svc
+projectId: access
+path: /access

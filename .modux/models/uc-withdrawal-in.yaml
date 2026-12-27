@@ -1,0 +1,5 @@
+id: uc-withdrawal-in
+name: WithdrawalRow
+projectId: access
+fields:
+  - {id: uc-withdrawal-in-id, name: id, basicType: true, type: string}

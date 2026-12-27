@@ -6,9 +6,9 @@ from httpx import ASGITransport, AsyncClient
 from orders import orders_app
 from permission_check import PermissionCheck
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2] / "permissions"
 DATA = json.loads((ROOT / "src/test/resources/orders.json").read_text())
-CHECK = PermissionCheck(json.loads((ROOT / "src/main/resources/permissions.json").read_text()))
+CHECK = PermissionCheck(json.loads((ROOT / "src/test/resources/permissions.json").read_text()))
 
 
 class OrderCancellation(unittest.IsolatedAsyncioTestCase):

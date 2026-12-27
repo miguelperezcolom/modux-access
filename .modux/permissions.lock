@@ -1,0 +1,9 @@
+{
+  "access" : {
+    "v" : 2,
+    "bits" : [
+      "access.administer",
+      "access.view"
+    ]
+  }
+}

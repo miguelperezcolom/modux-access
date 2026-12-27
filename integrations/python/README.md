@@ -22,12 +22,12 @@ Both runtimes accept positive signed 32-bit integer versions. Catalog positions 
 | Madrid | c, d, e | c, d, e, x, y, z |
 | Other | None | x, y, z |
 
-See [the synthetic catalog and decision matrix](../src/test/resources/decisions.json) and [the shared order cases](../src/test/resources/orders.json). The latter exercise the actual Spring method proxy and an in-process FastAPI route. No external gateway is needed for either fixture.
+See [the synthetic catalog and decision matrix](../../permissions/src/test/resources/decisions.json) and [the shared order cases](../../permissions/src/test/resources/orders.json). The latter exercise the actual Spring method proxy and an in-process FastAPI route. No external gateway is needed for either fixture.
 
 From the repository root, in a Python 3.12 virtual environment with JDK 21 available, run
 
 ```sh
-mvn -B -f integrations test
+mvn -B -f permissions test
 python -m pip install -r integrations/python/requirements-test.txt
 python -m unittest discover -s integrations/python
 ```
