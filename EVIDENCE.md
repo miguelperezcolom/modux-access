@@ -1,7 +1,7 @@
 # Evidence
 
-Checked on 27 December 2026 with Modux `feat/access-on-main` (Modux `main` at 3bf82dc4 plus the permissions of a
-project of its own) and Mateu 3.3.3. Everybody is fictional and every secret is local.
+Checked on 27 December 2026 with the code that Modux `main` has since 0d1564a1 (permissions of a project of its own)
+and Mateu 3.3.3. Everybody is fictional and every secret is local.
 
 **Result** is `pass`, `fail` or `not tested`. **Whose** says where the behaviour comes from: `generated` by Modux,
 `library` (`modux-permissions` or the Access service of this repository), or `developer` (written by hand).

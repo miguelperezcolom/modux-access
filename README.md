@@ -11,7 +11,7 @@ A local reference application for managing permissions independently of Keycloak
 Use Java 21, Maven 3.9, Docker Compose v2, Bash, Python 3 and OpenSSL. Run commands from this repository. The example uses only loopback addresses. Keep ports 18642–18645 and 18688 free.
 
 ```bash
-MODUX_SOURCE=/path/to/modux ./build.sh   # a checkout of Modux with `authorization.mode: LOCAL_PERMISSIONS`
+MODUX_SOURCE=/path/to/modux ./build.sh   # a checkout of Modux `main`, 0d1564a1 or later
 ./run.sh
 ./bootstrap.sh admin@example.com         # once: the first administrator
 ```
@@ -38,7 +38,7 @@ The [eight JSON examples](system/control/control-custom/src/test/resources/expla
 
 ## Use it from another application
 
-The [permissions library](permissions) (`io.mateu.modux:modux-permissions`) is what both sides share: the catalog, the wire format, the gateway filter and the checks. It is not published yet; `./build.sh` installs it locally.
+The [permissions library](permissions) (`io.mateu.modux:modux-permissions`) is what both sides share: the catalog, the wire format, the gateway filter and the checks. It is not on Maven Central. `./build.sh` installs it locally, and so does `mvn -f permissions install`. Each [release](https://github.com/miguelperezcolom/modux-access/releases) carries its jar.
 
 **An application generated with Modux** declares `authorization.mode: LOCAL_PERMISSIONS` in its project and its permissions in each bounded context. Modux generates the gateway, the checks of every use case, query and screen, `permissions.json`, and `publish-permissions.sh`, which registers the catalog here. Nothing has to be written by hand.
 
