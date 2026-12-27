@@ -2,6 +2,7 @@ id: app
 name: Administration
 title: Administration
 appType: APP
+appVariant: HAMBURGUER_MENU
 menuItems:
   - id: mi-crud-agg-account
     label: Accounts
