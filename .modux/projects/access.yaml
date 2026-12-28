@@ -12,3 +12,4 @@ authorization:
   externalAudience: access
   accessServiceId: svc
   tokenIssuer: https://access.example/gateway
+  secondFactor: true
