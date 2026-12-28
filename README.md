@@ -20,6 +20,8 @@ The build installs the generator and plugin when MODUX_SOURCE is supplied; later
 
 Sign in at [http://localhost:18688](http://localhost:18688), the gateway. The password of the fixture users is in system/.env, written by the generation. Treat system/.env, .local/settings.env and the volumes as private, and keep them together across restarts. The bootstrap command needs local access to the database, works once, and is recorded in the history. If nobody administers access any more, `./bootstrap.sh --recover <email>` gives the role back to an active account.
 
+Everybody signs in with a password and a code from an application on their phone; the first sign-in sets it up. Keycloak imports the realm only once: a local stack made before this keeps its old sign-in until you change its flow in the console, or start again with `docker compose down -v`, which deletes its data.
+
 Mail goes to [local Mailpit](http://localhost:18645). Keycloak runs in development mode. Never expose this development stack or use real identities. Stop everything with `./stop.sh`; the data stay in their volumes.
 
 ## Try the model
