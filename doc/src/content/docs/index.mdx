@@ -1,0 +1,23 @@
+---
+title: Modux Access
+description: User management and scoped permissions
+---
+import ScopeDemo from '../../components/ScopeDemo.astro';
+
+**User management and scoped permissions**
+
+One employee works at two stores. A role in Palma grants **a, b, c**. Another in Madrid grants **c, d, e**. A third role grants **x, y, z** everywhere. Choose a store and toggle the global assignment to see what the employee can do.
+
+<ScopeDemo />
+
+Barcelona has no local assignment. Turn off the global role there to see an empty result. The letters are a teaching catalog. The [claim guide](/claim/) shows how the gateway represents this example in a token.
+
+## How a request works
+
+1. An identity provider such as Keycloak authenticates the person.
+2. The gateway looks up their grants in Control and issues a short-lived internal token.
+3. A service authenticates that token. Its permission check combines global and local grants in memory.
+
+[Run the reference application](/quickstart/) to manage users in Mateu, [assign a role](/assignments/) or [integrate a Spring service](/spring/). To see the bundled catalog without installing anything, [open the permission inspector](https://modux-permission-decoder.netlify.app/) and select **Try example**.
+
+This project is a reference application built with [Modux](https://modux.mateu.io/). See the [field report](https://github.com/miguelperezcolom/modux-access/blob/main/REPORT.md) for what was tested and what remains open.

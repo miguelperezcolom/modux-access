@@ -6,6 +6,10 @@ A local reference application for managing permissions independently of Keycloak
 
 ![Explain the permission retained through a team](screenshots/new-retained.png)
 
+## Documentation
+
+[Read the guide](doc/README.md) or explore [how scoped permissions fit in a JWT](doc/src/content/docs/claim.md). The documentation site includes an interactive store example.
+
 ## Run locally
 
 Use Java 21, Maven 3.9, Docker Compose v2, Bash, Python 3 and OpenSSL. Run commands from this repository. The example uses only loopback addresses. Keep ports 18642–18645 and 18688 free.
