@@ -49,7 +49,7 @@ begin
 end $$;
 select set_config('app.actor',:'operator',true) \g /dev/null
 insert into initial_admin values(true,:'sub');
-insert into account_entity(id,col_email) values(nextval('account_sequence'),:'email') returning id as person \gset
+insert into account_entity(id,col_email,col_status) values(nextval('account_sequence'),:'email','ACTIVE') returning id as person \gset
 update identity set subject=:'sub',pending=false,outcome='Bootstrap identity' where person=:person;
 insert into access_role_entity(id,col_name) values(nextval('accessrole_sequence'),'Administrator') returning id as role \gset
 insert into entitlement_entity(id,col_access_role_id,col_permission)
