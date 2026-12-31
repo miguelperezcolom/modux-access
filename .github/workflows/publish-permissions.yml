@@ -1,0 +1,35 @@
+# Publishes the permissions library to Maven Central, from a tag permissions-v<version>.
+# Needs the secrets CENTRAL_USERNAME, CENTRAL_TOKEN, GPG_PRIVATE_KEY and GPG_PASSPHRASE.
+name: Publish permissions
+on:
+  push:
+    tags: ['permissions-v*']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+          server-id: central
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_TOKEN
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+      - name: The tag names the version of the library
+        run: |
+          version=$(mvn -q -f permissions help:evaluate -Dexpression=project.version -DforceStdout)
+          [ "$GITHUB_REF_NAME" = "permissions-v$version" ] || { echo "::error::the library is $version and the tag says $GITHUB_REF_NAME"; exit 1; }
+      - name: Test and publish
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_TOKEN: ${{ secrets.CENTRAL_TOKEN }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: mvn -B -ntp -f permissions -P release deploy
