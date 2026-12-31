@@ -11,6 +11,14 @@
   <version>0.1.0</version>
   <name>Modux permissions</name>
   <description>Locally managed permissions: the wire format, the server-side checks and the gateway's token exchange</description>
+  <url>https://github.com/miguelperezcolom/modux-access</url>
+  <licenses><license><name>MIT License</name><url>https://opensource.org/license/mit</url></license></licenses>
+  <developers><developer><id>miguelperezcolom</id><name>Miguel Pérez Colom</name><url>https://github.com/miguelperezcolom</url></developer></developers>
+  <scm>
+    <connection>scm:git:https://github.com/miguelperezcolom/modux-access.git</connection>
+    <developerConnection>scm:git:git@github.com:miguelperezcolom/modux-access.git</developerConnection>
+    <url>https://github.com/miguelperezcolom/modux-access</url>
+  </scm>
   <properties><java.version>21</java.version></properties>
   <dependencyManagement><dependencies>
     <dependency>
@@ -28,4 +36,31 @@
     <dependency><groupId>org.springframework.cloud</groupId><artifactId>spring-cloud-gateway-server-webflux</artifactId><optional>true</optional></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
   </dependencies>
+  <profiles>
+    <!-- what Maven Central asks for: sources, javadoc and signatures -->
+    <profile>
+      <id>release</id>
+      <build><plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId><artifactId>maven-source-plugin</artifactId>
+          <executions><execution><id>attach-sources</id><goals><goal>jar-no-fork</goal></goals></execution></executions>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId><artifactId>maven-javadoc-plugin</artifactId>
+          <configuration><doclint>none</doclint></configuration>
+          <executions><execution><id>attach-javadocs</id><goals><goal>jar</goal></goals></execution></executions>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId><artifactId>maven-gpg-plugin</artifactId><version>3.2.8</version>
+          <executions><execution><id>sign-artifacts</id><phase>verify</phase><goals><goal>sign</goal></goals></execution></executions>
+          <configuration><gpgArguments><arg>--pinentry-mode</arg><arg>loopback</arg></gpgArguments></configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.sonatype.central</groupId><artifactId>central-publishing-maven-plugin</artifactId><version>0.12.0</version>
+          <extensions>true</extensions>
+          <configuration><publishingServerId>central</publishingServerId><autoPublish>true</autoPublish><waitUntil>published</waitUntil></configuration>
+        </plugin>
+      </plugins></build>
+    </profile>
+  </profiles>
 </project>
